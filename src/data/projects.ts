@@ -47,6 +47,7 @@ export type Project = {
   problem: string;
   solution: string;
   stack: string[];
+  highlights?: string[];
   impact: string;
   live?: string;
   github?: string;
@@ -131,8 +132,9 @@ export const PROJECTS: Project[] = [
     problem:
       "The Algerian travel market lacked a unified mobile platform where users could search, book, pay, and manage their entire journey: flights, hotels, transfers, visas, and mobile recharge. All from one phone.",
     solution:
-      "Architected and built the entire frontend platform from scratch as Lead Frontend Developer. A cross-platform mobile app (Android & iOS) with feature-based architecture spanning 8+ product lines, 90+ API routes, real-time support, a digital wallet, and multilingual support with RTL. Shipped to the App Store and Google Play.",
-    stack: ["React Native", "TypeScript", "iOS & Android"],
+      "Architected and built the entire frontend platform from scratch as Lead Frontend Developer. A cross-platform mobile app (Android & iOS) with feature-based architecture spanning 8+ product lines, real-time support, a digital wallet, and multilingual support with RTL. Shipped to the App Store and Google Play.",
+    stack: [],
+    highlights: ["Frontend Lead", "Built end-to-end from scratch"],
     impact:
       "A complete travel ecosystem in users' pockets, serving the Algerian market. One codebase, one team vision, one app for every travel need. Available on both App Store and Google Play.",
     gradient: "linear-gradient(135deg,#5b21b6 0%,#a855f7 35%,#f6f1e9 100%)",
@@ -208,7 +210,7 @@ export const PROJECTS: Project[] = [
     ],
     architecture: [
       {
-        label: "90+ API Routes",
+        label: "Robust API Layer",
         detail:
           "Comprehensive API layer handling search, booking, payments, user management, push notifications, and real-time events.",
       },
@@ -380,10 +382,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     stats: [
-      { value: "90+", label: "API Routes" },
       { value: "8+", label: "Product Lines" },
       { value: "3", label: "Languages" },
-      { value: "190+", label: "Screens" },
     ],
     live: "https://play.google.com/store/search?q=fennec+booking&c=apps",
     capabilities: [
@@ -560,9 +560,6 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-,
-,
-
 {
     id: "paintiro",
     n: "05",

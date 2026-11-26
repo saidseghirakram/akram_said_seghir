@@ -85,9 +85,18 @@ export function ProcessMap() {
         <div className="overflow-hidden">
         {/* Header stays pinned */}
         <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
-          <div className="eyebrow">(Process)</div>
-          <h3 className="display-h mt-4 text-[clamp(1.3rem,3.4vw,2.6rem)]">
-            The idea <span className="italic text-[color:var(--purple-deep)]">solidifies</span> as it moves.
+          <h3 className="display-h text-[clamp(1.3rem,3.4vw,2.6rem)]">
+            The idea{" "}
+            <span
+              className="italic"
+              style={{
+                backgroundImage: "linear-gradient(transparent 58%, var(--lime-electric) 58%, var(--lime-electric) 92%, transparent 92%)",
+                padding: "0 0.1em",
+              }}
+            >
+              solidifies
+            </span>{" "}
+            as it moves.
           </h3>
           <div className="mt-2 font-mono text-[10px] md:text-xs text-[color:var(--warmgray)]">
             {String(active + 1).padStart(2, "0")}
@@ -111,8 +120,8 @@ export function ProcessMap() {
             >
               <motion.path
                 d="M 20 50 Q 300 10 600 50 T 1200 50 T 1800 50 T 2380 50"
-                stroke="var(--purple-deep)"
-                strokeWidth="1.5"
+                stroke="var(--lime-electric)"
+                strokeWidth="2.5"
                 fill="none"
                 strokeDasharray="1"
                 pathLength={1}
@@ -152,7 +161,10 @@ export function ProcessMap() {
                   <StageGlyph index={i} active={isActive} />
 
                   <div className="mt-6 flex items-baseline gap-3">
-                    <span className="font-mono text-sm text-[color:var(--purple-deep)]">
+                    <span
+                      className="rounded-full px-2 py-0.5 font-mono text-xs font-semibold"
+                      style={{ background: "var(--lime-electric)", color: "var(--ink)" }}
+                    >
                       {s.n}
                     </span>
                     <h4 className="font-display text-2xl md:text-4xl">{s.title}</h4>
@@ -160,10 +172,10 @@ export function ProcessMap() {
                   <p className="mt-3 max-w-sm text-[color:var(--warmgray)]">{s.body}</p>
 
                   <span
-                    className={`mt-6 inline-flex items-center gap-1 text-xs font-medium transition-opacity ${
+                    className={`mt-6 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition-opacity ${
                       isActive ? "opacity-100" : "opacity-0"
                     }`}
-                    style={{ color: "var(--purple-deep)" }}
+                    style={{ background: "var(--lime-electric)", color: "var(--ink)" }}
                   >
                     See a real example →
                   </span>
@@ -188,8 +200,8 @@ function StageGlyph({ index, active }: { index: number; active: boolean }) {
         <motion.path
           d="M50 12 C 78 14, 90 38, 86 58 S 60 92, 40 86 S 10 62, 14 42 S 28 12, 50 12 Z"
           fill="none"
-          stroke="var(--purple-deep)"
-          strokeWidth="1.2"
+          stroke="var(--lime-electric)"
+          strokeWidth="2.4"
           strokeLinecap="round"
           strokeDasharray="4 6"
           animate={{ rotate: active ? [0, 3, -2, 0] : 0 }}
@@ -199,18 +211,18 @@ function StageGlyph({ index, active }: { index: number; active: boolean }) {
       )}
       {index === 1 && (
         <>
-          <circle cx="50" cy="50" r="34" fill="none" stroke="var(--purple-deep)" strokeWidth="1.4" strokeDasharray="2 4" />
-          <circle cx="50" cy="50" r="18" fill="var(--lilac)" opacity="0.6" />
+          <circle cx="50" cy="50" r="34" fill="none" stroke="var(--lime-electric)" strokeWidth="2.4" strokeDasharray="3 5" />
+          <circle cx="50" cy="50" r="18" fill="var(--lime-electric)" opacity="0.35" />
         </>
       )}
       {index === 2 && (
         <>
-          <circle cx="50" cy="50" r="36" fill="none" stroke="var(--purple-deep)" strokeWidth="1.6" />
-          <circle cx="50" cy="50" r="22" fill="var(--purple)" opacity="0.55" />
+          <circle cx="50" cy="50" r="36" fill="none" stroke="var(--lime-electric)" strokeWidth="2.6" />
+          <circle cx="50" cy="50" r="22" fill="var(--lime-electric)" opacity="0.7" />
         </>
       )}
       {index === 3 && (
-        <circle cx="50" cy="50" r="38" fill="var(--purple-deep)" />
+        <circle cx="50" cy="50" r="38" fill="var(--lime-electric)" />
       )}
     </svg>
   );

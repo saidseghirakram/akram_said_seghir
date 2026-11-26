@@ -25,8 +25,8 @@ function NavItem({ link }: { link: NavLink }) {
   const cls = [
     "flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150",
     isActive
-      ? "bg-[color:var(--purple-deep)] text-white"
-      : "text-[color:var(--warmgray)] hover:bg-[color:var(--border)] hover:text-[color:var(--ink)]",
+      ? "bg-[color:var(--lime-electric)] text-[color:var(--ink)]"
+      : "text-[color:var(--warmgray)] hover:bg-[color:var(--lilac)] hover:text-[color:var(--ink)]",
   ].join(" ");
 
   const isHash = link.href.startsWith("/#");
@@ -71,7 +71,7 @@ export function Nav() {
         {/* CTA */}
         <a
           href="mailto:akramsaidseghir26@gmail.com"
-          className="ml-1 flex h-9 items-center justify-center gap-2 rounded-full bg-[color:var(--purple-deep)] px-4 text-sm font-medium text-white transition-all duration-200 hover:bg-[color:var(--purple)] hover:scale-105 active:scale-95"
+          className="ml-1 flex h-9 items-center justify-center gap-2 rounded-full bg-[color:var(--lime-electric)] px-4 text-sm font-semibold text-[color:var(--ink)] transition-all duration-200 hover:bg-[#c8f135] hover:scale-105 active:scale-95"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
           <span className="hidden md:inline">Hire me</span>

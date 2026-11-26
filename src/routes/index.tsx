@@ -45,10 +45,6 @@ function Home() {
               <span className="font-mono text-sm text-[color:var(--warmgray)]">
                 Hi, I'm <strong className="font-semibold text-[color:var(--ink)]">Akram</strong>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--border)] px-2.5 py-1 text-[0.6rem] font-mono uppercase tracking-widest text-[color:var(--warmgray)]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
-                Available
-              </span>
             </div>
           </Reveal>
 
@@ -91,13 +87,25 @@ function Home() {
 
       {/* WORK */}
       <section id="work">
+        {/* Section header */}
+        <div className="mx-auto max-w-7xl px-6 pb-2 pt-20">
+          <Reveal>
+            <h2 className="display-h text-[clamp(2rem,4vw,3.5rem)]">
+              Things I've shipped<br />
+              <em className="italic text-[color:var(--warmgray)]">that actually work.</em>
+            </h2>
+          </Reveal>
+        </div>
         <WorkStackDeck />
       </section>
 
       {/* STATS */}
-      <section className="border-b border-[color:var(--border)] py-16">
+      <section className="px-3 py-16 md:px-6">
         <Reveal>
-          <div className="mx-auto max-w-7xl grid gap-10 px-6 md:grid-cols-3">
+          <div
+            className="mx-auto grid max-w-[1400px] gap-10 rounded-[2rem] px-8 py-12 md:grid-cols-3 md:gap-0 md:px-12 md:py-16"
+            style={{ background: "#121210" }}
+          >
             {[
               { n: <CountUp to={2021} />, l: "Started freelancing as a software engineer" },
               { n: <CountUp to={2023} />, l: "Founded Techverse developer community" },
@@ -111,9 +119,13 @@ function Home() {
                 l: "Projects shipped across web, mobile & AI",
               },
             ].map((s, i) => (
-              <div key={i}>
-                <div className="font-display text-5xl text-[color:var(--purple-deep)] md:text-6xl">{s.n}</div>
-                <div className="mt-3 text-sm text-[color:var(--warmgray)]">{s.l}</div>
+              <div
+                key={i}
+                className={i ? "md:border-l md:pl-10" : "md:pr-10"}
+                style={i ? { borderColor: "rgba(181,242,61,0.2)" } : undefined}
+              >
+                <div className="font-display text-5xl md:text-7xl" style={{ color: "var(--lime-electric)" }}>{s.n}</div>
+                <div className="mt-3 max-w-[16rem] text-sm text-white/60">{s.l}</div>
               </div>
             ))}
           </div>

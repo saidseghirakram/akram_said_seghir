@@ -1,12 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { motion, AnimatePresence, LayoutGroup, useScroll, useTransform } from "motion/react";
-import { useRef, useState } from "react";
+import { motion, useScroll } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Github,
-  ChevronRight,
   Plane,
   Building2,
   Package,
@@ -22,18 +21,19 @@ import {
   Shield,
   MessageCircle,
   Languages,
+  Trophy,
+  GraduationCap,
 } from "lucide-react";
 import { Grain } from "@/components/Grain";
+import { Nav } from "@/components/Nav";
 import { Reveal } from "@/components/Reveal";
 import { MockScreen } from "@/components/MockScreen";
 import { PageFooter } from "@/components/PageFooter";
-import {
-  getProjectById,
-  PROJECTS,
-  type Tab,
-  type Project,
-  type ShowcaseItem,
-} from "@/data/projects";
+import { BrowserFrame, PhoneFrame } from "@/components/DeviceFrames";
+import { BrowserStack, PhoneFan } from "@/components/ProjectPoster";
+import { getProjectById, PROJECTS, type Project, type ShowcaseItem } from "@/data/projects";
+import { addressFor, shotsFor, splitTitle } from "@/data/projectShots";
+import { CREAM, INK, LIME, PAPER, OutlinedCount, Pill, SectionHead, dots, pad } from "@/components/Brand";
 
 export const Route = createFileRoute("/projects/$id")({
   head: ({ params }) => {
@@ -70,181 +70,200 @@ function ProjectDetail() {
   const nextProject = validProjects[(currentIndex + 1) % validProjects.length];
 
   return (
-    <div id="top" className="relative min-h-screen" style={{ backgroundColor: "#fafafa" }}>
+    <div id="top" className="relative min-h-screen bg-[#fafafa]">
       <Grain />
       <ScrollProgress />
-      <ProjectNav />
+      <Nav />
 
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      >
+      <main>
         <HeroSection project={project} />
-        <StatsBar project={project} />
-        <MetaStrip project={project} />
+        {project.stats && project.stats.length > 0 && <StatsBand project={project} />}
+        <StorySection project={project} />
         {project.showcase && project.showcase.length > 0 && <ShowcaseSection project={project} />}
-        <OverviewSection project={project} />
         {project.features && project.features.length > 0 && <FeaturesSection project={project} />}
         {project.architecture && project.architecture.length > 0 && <ArchitectureSection project={project} />}
         {project.capabilities && project.capabilities.length > 0 && <CapabilitiesSection project={project} />}
-        {nextProject && <NextProjectSection next={nextProject} />}
-      </motion.main>
+        {nextProject && nextProject.id !== project.id && (
+          <NextProjectSection next={nextProject} />
+        )}
+      </main>
 
       <PageFooter />
     </div>
   );
 }
 
-/* ── Scroll progress bar ── */
+/* ── Shared bits ── */
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   return (
     <motion.div
-      style={{ scaleX: scrollYProgress }}
-      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[color:var(--purple-deep)]"
+      style={{ scaleX: scrollYProgress, background: LIME }}
+      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left"
     />
-  );
-}
-
-/* ── Top nav ── */
-function ProjectNav() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[color:var(--border)] bg-[#fafafa]/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="/" className="font-display text-xl tracking-tight text-[color:var(--ink)]">
-          Akram<span className="text-[color:var(--purple-deep)]">4</span>Dev
-        </a>
-        <Link
-          to="/"
-          hash="work"
-          className="inline-flex items-center gap-2 rounded-full border border-[color:var(--border)] px-4 py-2 text-sm text-[color:var(--warmgray)] transition-colors hover:border-[color:var(--purple)] hover:text-[color:var(--purple-deep)]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">All Work</span>
-        </Link>
-      </div>
-    </header>
   );
 }
 
 /* ── Hero ── */
 function HeroSection({ project }: { project: Project }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const coverY = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
+  const { name, tagline } = splitTitle(project);
+  const { device, shots } = shotsFor(project);
+  const chips = project.highlights ?? project.stack;
+  const facts = [
+    { label: "Role", value: project.meta?.role },
+    { label: "Year", value: project.meta?.year },
+    { label: "Client", value: project.meta?.client },
+    { label: "Platform", value: project.meta?.platform },
+  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
 
   return (
-    <section ref={ref} className="relative overflow-hidden pt-28 pb-0 md:pt-36">
-      {/* Background number */}
+    <section className="px-3 pt-24 md:px-6 md:pt-28">
       <div
-        aria-hidden
-        className="pointer-events-none absolute -left-[2vw] top-16 select-none font-display leading-none opacity-[0.04]"
-        style={{ fontSize: "22vw", color: "var(--ink)" }}
+        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem]"
+        style={{ background: INK, color: CREAM }}
       >
-        {project.n}
-      </div>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full blur-[140px]"
+          style={{ background: "rgba(181,242,61,0.14)" }}
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-6 top-14 hidden select-none font-display leading-none md:block"
+          style={{ fontSize: "clamp(10rem,20vw,19rem)", color: "transparent", WebkitTextStroke: "1px rgba(246,241,233,0.08)" }}
+        >
+          {project.n}
+        </span>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        {/* Eyebrow row */}
-        <Reveal>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="eyebrow">
-              {project.n} / {String(validProjects.length).padStart(2, "0")} — Case Study
-            </span>
-            <span className="chip-outline">{project.category}</span>
+        <header
+          className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 py-4 md:px-10"
+          style={{ borderBottom: "1px solid rgba(246,241,233,0.1)" }}
+        >
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.18em]">
+            <Link
+              to="/"
+              hash="work"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-white/70 transition-colors hover:border-[#b5f23d] hover:text-[#b5f23d]"
+            >
+              <ArrowLeft className="h-3 w-3" /> All work
+            </Link>
+            <span className="text-white/50">{project.category}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.14em]">
             {project.meta?.award && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[0.72rem] font-medium text-amber-700">
-                🥈 {project.meta.award}
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1" style={{ border: `1px solid ${LIME}`, color: LIME }}>
+                <Trophy className="h-3 w-3" /> {project.meta.award}
               </span>
             )}
             {project.meta?.degree && (
-              <span className="chip-lilac">{project.meta.degree}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-white/60">
+                <GraduationCap className="h-3 w-3" /> {project.meta.degree}
+              </span>
             )}
           </div>
-        </Reveal>
+        </header>
 
-        {/* Title */}
-        <Reveal delay={0.08}>
-          <h1 className="display-h mt-6 max-w-5xl text-[clamp(2.6rem,6vw,5.2rem)] leading-[1.0]">
-            {project.title}
-          </h1>
-        </Reveal>
-
-        {/* One-line impact */}
-        <Reveal delay={0.14}>
-          <p className="mt-6 max-w-2xl text-lg text-[color:var(--warmgray)] md:text-xl">
-            {project.impact}
-          </p>
-        </Reveal>
-
-        {/* Stack chips + CTAs */}
-        <Reveal delay={0.2}>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {project.stack.map((s) => (
-              <span key={s} className="chip-outline">{s}</span>
-            ))}
+        <div className="relative z-10 grid gap-8 px-5 pt-10 md:px-10 md:pt-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <h1 className="font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.9] tracking-tight">{name}</h1>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <p className="mt-3 font-display text-[clamp(1.3rem,2.4vw,2.2rem)] italic text-white/55">{tagline}</p>
+            </Reveal>
           </div>
-        </Reveal>
-        <Reveal delay={0.26}>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {project.live && (
-              <a href={project.live} target="_blank" rel="noopener noreferrer"
-                className="btn-primary btn-primary-hover inline-flex items-center gap-2">
-                Live Demo <ArrowUpRight className="h-4 w-4" />
-              </a>
-            )}
-            {project.github && (
-              <a href={project.github} target="_blank" rel="noopener noreferrer"
-                className="btn-outline btn-outline-hover inline-flex items-center gap-2">
-                <Github className="h-4 w-4" /> GitHub
-              </a>
-            )}
-          </div>
-        </Reveal>
-      </div>
-
-      {/* Full-width cover image */}
-      {project.coverImage && (
-        <Reveal delay={0.3}>
-          <div className="relative mt-16 overflow-hidden">
-            <motion.div style={{ y: coverY }} className="will-change-transform">
-              <div className="mx-auto max-w-7xl px-6">
-                <div className="overflow-hidden rounded-2xl border border-[color:var(--border)]">
-                  <img
-                    src={project.coverImage}
-                    alt={project.title}
-                    className={
-                      project.cover.device === "mobile"
-                        ? "mx-auto block max-h-[70vh] w-auto object-contain"
-                        : "block w-full object-cover"
-                    }
-                  />
+          <div className="flex flex-col justify-end lg:col-span-5">
+            <Reveal delay={0.1}>
+              <p className="text-base leading-relaxed text-white/65 md:text-lg">{project.impact}</p>
+            </Reveal>
+            {chips.length > 0 && (
+              <Reveal delay={0.14}>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {chips.map((c) => (
+                    <span key={c} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-wider text-white/70">
+                      {c}
+                    </span>
+                  ))}
                 </div>
-              </div>
-            </motion.div>
+              </Reveal>
+            )}
+            {(project.live || project.github) && (
+              <Reveal delay={0.18}>
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-transform duration-300 hover:-translate-y-0.5"
+                      style={{ background: LIME, color: INK }}
+                    >
+                      Live demo <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-medium transition-colors hover:border-white/50"
+                    >
+                      <Github className="h-4 w-4" /> GitHub
+                    </a>
+                  )}
+                </div>
+              </Reveal>
+            )}
           </div>
-        </Reveal>
-      )}
+        </div>
+
+        {project.coverImage && (
+          <div
+            className="group relative z-10 mx-5 mt-10 h-[44vh] min-h-[280px] overflow-hidden rounded-t-[1.5rem] md:mx-10 md:mt-14 md:h-[64vh] md:max-h-[720px]"
+            style={{ ...dots("rgba(246,241,233,0.08)"), background: "rgba(246,241,233,0.03)" }}
+          >
+            {device === "mobile" ? (
+              <PhoneFan shots={shots} eager />
+            ) : (
+              <BrowserStack shots={shots} address={addressFor(project)} eager />
+            )}
+          </div>
+        )}
+
+        {facts.length > 0 && (
+          <dl
+            className="relative z-10 grid grid-cols-2 md:grid-cols-4"
+            style={{ borderTop: "1px solid rgba(246,241,233,0.1)" }}
+          >
+            {facts.map((f, i) => (
+              <div
+                key={f.label}
+                className="px-5 py-6 md:px-10"
+                style={i ? { borderLeft: "1px solid rgba(246,241,233,0.1)" } : undefined}
+              >
+                <dt className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-white/45">{f.label}</dt>
+                <dd className="mt-1.5 font-display text-lg leading-snug">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
     </section>
   );
 }
 
-/* ── Stats bar ── */
-function StatsBar({ project }: { project: Project }) {
-  if (!project.stats || project.stats.length === 0) return null;
+/* ── Stats ── */
+function StatsBand({ project }: { project: Project }) {
+  const stats = project.stats!;
+  const cols = stats.length >= 4 ? "md:grid-cols-4" : stats.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
   return (
-    <section className="mt-16 border-y border-[color:var(--border)]">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[color:var(--border)] px-0 md:grid-cols-4">
-        {project.stats.map((s, i) => (
+    <section className="px-3 pt-3 md:px-6">
+      <div className={`mx-auto grid max-w-[1400px] grid-cols-2 overflow-hidden rounded-[2rem] ${cols}`} style={{ background: LIME, color: INK }}>
+        {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.06}>
-            <div className="px-6 py-10 text-center md:py-12">
-              <div className="font-display text-[clamp(2.4rem,5vw,4rem)] leading-none text-[color:var(--purple-deep)]">
-                {s.value}
-              </div>
-              <div className="mt-2 font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--warmgray)]">
-                {s.label}
-              </div>
+            <div className="h-full px-6 py-10 md:px-10 md:py-14" style={i ? { borderLeft: "1px solid rgba(18,18,16,0.14)" } : undefined}>
+              <div className="font-display text-[clamp(3rem,6vw,5.5rem)] leading-none">{s.value}</div>
+              <div className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-black/60">{s.label}</div>
             </div>
           </Reveal>
         ))}
@@ -253,89 +272,36 @@ function StatsBar({ project }: { project: Project }) {
   );
 }
 
-/* ── Meta fact sheet ── */
-function MetaStrip({ project }: { project: Project }) {
-  const rows = [
-    { label: "Role",     value: project.meta?.role },
-    { label: "Year",     value: project.meta?.year },
-    { label: "Client",   value: project.meta?.client },
-    { label: "Platform", value: project.meta?.platform },
-    { label: "Stack",    value: project.stack.join("  ·  ") },
-  ].filter((r): r is { label: string; value: string } => Boolean(r.value));
-
+/* ── Story ── */
+function StorySection({ project }: { project: Project }) {
   return (
-    <section className="py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-10 border-t border-[color:var(--border)] pt-12 sm:grid-cols-2 lg:grid-cols-5">
-          {rows.map((r, i) => (
-            <Reveal key={r.label} delay={i * 0.05}>
-              <div>
-                <div className="font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--warmgray)]">
-                  {r.label}
-                </div>
-                <div className="mt-2 font-display text-lg text-[color:var(--ink)]">{r.value}</div>
-              </div>
-            </Reveal>
-          ))}
+    <section className="px-3 py-20 md:px-6 md:py-28">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionHead title="From problem to" em="product." />
+        <div className="mt-12 grid gap-3 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <article className="flex h-full flex-col rounded-[1.75rem] p-8 md:p-10" style={{ background: PAPER }}>
+              <Pill dark>01 · The problem</Pill>
+              <p className="mt-8 font-display text-[clamp(1.25rem,2vw,1.75rem)] leading-snug text-[color:var(--ink)]">
+                {project.problem}
+              </p>
+            </article>
+          </Reveal>
+          <Reveal delay={0.08} className="lg:col-span-7">
+            <article
+              className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-8 md:p-10"
+              style={{ background: INK, color: CREAM }}
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full blur-[100px]"
+                style={{ background: "rgba(181,242,61,0.18)" }}
+              />
+              <Pill>02 · The solution</Pill>
+              <p className="relative mt-8 text-base leading-[1.8] text-white/75 md:text-lg">{project.solution}</p>
+            </article>
+          </Reveal>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── Overview tabs ── */
-function OverviewSection({ project }: { project: Project }) {
-  const [tab, setTab] = useState<Tab>("problem");
-  const body: Record<Tab, string> = {
-    problem: project.problem,
-    solution: project.solution,
-    impact: project.impact,
-  };
-
-  return (
-    <section className="border-t border-[color:var(--border)] py-20 md:py-28">
-      <div className="mx-auto max-w-5xl px-6">
-        <Reveal>
-          <div className="eyebrow">Overview</div>
-        </Reveal>
-
-        <LayoutGroup id={`tabs-${project.id}`}>
-          <div className="mt-8 flex gap-0 border-b border-[color:var(--border)]">
-            {(["problem", "solution", "impact"] as Tab[]).map((t) => (
-              <button
-                key={t}
-                onClick={() => setTab(t)}
-                className="relative px-5 py-3 text-left"
-              >
-                <span className={`eyebrow transition-colors ${tab === t ? "text-[color:var(--ink)]" : "text-[color:var(--warmgray)]"}`}>
-                  {t}
-                </span>
-                {tab === t && (
-                  <motion.span
-                    layoutId={`tab-line-${project.id}`}
-                    className="absolute -bottom-px left-0 right-0 h-[2px] bg-[color:var(--ink)]"
-                    transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative mt-8 min-h-[120px]">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={tab}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
-                className="max-w-3xl text-lg leading-relaxed text-[color:var(--warmgray)]"
-              >
-                {body[tab]}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-        </LayoutGroup>
       </div>
     </section>
   );
@@ -344,132 +310,196 @@ function OverviewSection({ project }: { project: Project }) {
 /* ── Showcase ── */
 function ShowcaseSection({ project }: { project: Project }) {
   const items = project.showcase ?? [];
+  const chapters = items.filter((it) => it.chapter).length;
+  const address = addressFor(project);
 
   return (
-    <section id="showcase" className="border-t border-[color:var(--border)] py-20 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <Reveal>
-          <div className="eyebrow">Showcase</div>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h2 className="display-h mt-5 max-w-3xl text-[clamp(2rem,5vw,3.6rem)]">
-            Every screen, <em className="italic text-[color:var(--warmgray)]">in context.</em>
-          </h2>
-        </Reveal>
-      </div>
-
-      <div className="mx-auto mt-20 max-w-7xl space-y-24 px-6 md:mt-28 md:space-y-32">
-        {items.map((item, i) => {
-          const chapterCount = items.filter((it, j) => it.chapter && j <= i).length;
-          return (
-            <div key={`${item.seed}-${i}`}>
-              {item.chapter && <ChapterDivider chapter={item.chapter} n={chapterCount} />}
-              <ShowcaseSlide item={item} index={i} total={items.length} />
+    <section id="showcase" className="px-3 pb-20 md:px-6 md:pb-32">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionHead
+          title="Every screen,"
+          em="in context."
+          aside={
+            <div className="flex items-end gap-6 text-right">
+              <div>
+                <OutlinedCount value={pad(items.length)} color="rgba(18,18,16,0.25)" />
+                <div className="font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--warmgray)]">Frames</div>
+              </div>
+              {chapters > 0 && (
+                <div>
+                  <OutlinedCount value={pad(chapters)} color="rgba(18,18,16,0.25)" />
+                  <div className="font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--warmgray)]">Chapters</div>
+                </div>
+              )}
             </div>
-          );
-        })}
+          }
+        />
+
+        <div className="mt-16 space-y-20 md:mt-24 md:space-y-28">
+          {items.map((item, i) => {
+            return (
+              <div key={`${item.seed}-${i}`}>
+                {item.chapter && <ChapterDivider chapter={item.chapter} />}
+                <ShowcaseSlide item={item} index={i} total={items.length} address={address} />
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
-function ChapterDivider({ chapter, n }: { chapter: string; n: number }) {
+function ChapterDivider({ chapter }: { chapter: string }) {
   return (
     <Reveal>
-      <div className="mb-16 flex items-center gap-6">
-        <span className="eyebrow shrink-0">Ch. {String(n).padStart(2, "0")}</span>
-        <span className="h-px flex-1 bg-[color:var(--border)]" />
-        <h3 className="display-h shrink-0 text-[clamp(1.4rem,3vw,2.2rem)] text-[color:var(--ink)]">
-          {chapter}
-        </h3>
-        <span className="h-px flex-1 bg-[color:var(--border)]" />
+      <div className="mb-12 flex flex-wrap items-center gap-4 md:mb-16 md:gap-6">
+        <h3 className="display-h text-[clamp(1.8rem,4vw,3rem)]">{chapter}</h3>
+        <span className="hidden h-px flex-1 bg-black/10 md:block" />
       </div>
     </Reveal>
   );
 }
 
-function ShowcaseSlide({ item, index, total }: { item: ShowcaseItem; index: number; total: number }) {
-  const mediaLeft = index % 2 === 0;
-  const frame = String(index + 1).padStart(2, "0");
+function ScrollShot({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLImageElement | null>(null);
+  const [tall, setTall] = useState(false);
+  const measure = () => {
+    const img = ref.current;
+    if (img && img.naturalWidth) setTall(img.naturalHeight / img.naturalWidth > 0.75);
+  };
+  useEffect(() => {
+    if (ref.current?.complete) measure();
+  }, []);
 
-  const media = (
-    <div className="relative">
-      {/* Soft glow behind */}
-      <div className="absolute -inset-6 rounded-3xl bg-[color:var(--purple-deep)]/5 blur-3xl" />
-      <div className="relative overflow-hidden rounded-2xl border border-[color:var(--border)] shadow-[0_8px_32px_-8px_rgba(0,0,0,0.12)]">
-        {item.image ? (
-          <img
-            src={item.image}
-            alt={item.title}
-            loading="lazy"
-            className={
-              item.device === "browser"
-                ? "block w-full"
-                : "mx-auto block max-h-[640px] w-auto object-contain"
-            }
-          />
-        ) : item.video ? (
-          <video
-            src={item.video}
-            autoPlay muted loop playsInline
-            className={
-              item.device === "browser"
-                ? "block w-full"
-                : "mx-auto block max-h-[600px] w-auto object-cover"
-            }
-          />
-        ) : (
-          <MockScreen
-            device={item.device ?? "mobile"}
-            seed={item.seed}
-            animated={item.animated}
-            className={item.device === "browser" ? "w-full" : "mx-auto w-[min(100%,280px)]"}
-          />
-        )}
-      </div>
-      {/* Frame badge */}
-      <div className="mt-3 flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--warmgray)]">
-        <span>Frame {frame} / {String(total).padStart(2, "0")}</span>
-        <span>
-          {item.video ? "Video" : item.device === "browser" ? "Browser" : "Mobile"}
+  return (
+    <div className={`group/shot relative overflow-hidden bg-[#0f0f0e] ${tall ? "aspect-[16/10]" : ""}`}>
+      <img
+        ref={ref}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onLoad={measure}
+        className={
+          tall
+            ? "block h-full w-full object-cover object-top transition-[object-position] duration-[7000ms] ease-in-out group-hover/shot:object-bottom"
+            : "block h-auto w-full"
+        }
+      />
+      {tall && (
+        <span
+          className="pointer-events-none absolute bottom-3 right-3 rounded-full px-2.5 py-1 font-mono text-[0.55rem] font-semibold uppercase tracking-widest transition-opacity duration-300 group-hover/shot:opacity-0"
+          style={{ background: LIME, color: INK }}
+        >
+          Hover to scroll ↓
         </span>
-      </div>
+      )}
     </div>
   );
+}
+
+function SlideMedia({ item, address }: { item: ShowcaseItem; address: string }) {
+  const mobile = item.device !== "browser";
+
+  let media: ReactNode;
+  if (item.image) {
+    media = mobile ? (
+      <img src={item.image} alt={item.title} loading="lazy" className="block h-full w-full object-cover object-top" />
+    ) : (
+      <ScrollShot src={item.image} alt={item.title} />
+    );
+  } else if (item.video) {
+    media = (
+      <video
+        src={item.video}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className={mobile ? "block h-full w-full object-cover" : "block w-full"}
+      />
+    );
+  } else {
+    return (
+      <MockScreen
+        device={item.device ?? "mobile"}
+        seed={item.seed}
+        animated={item.animated}
+        className={mobile ? "mx-auto w-[min(100%,280px)]" : "w-full"}
+      />
+    );
+  }
+
+  return (
+    <div
+      className="group relative overflow-hidden rounded-[1.75rem] px-4 py-8 md:px-10 md:py-12"
+      style={{ background: mobile ? INK : PAPER, ...dots(mobile ? "rgba(246,241,233,0.07)" : "rgba(18,18,16,0.07)") }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
+        style={{ background: mobile ? "rgba(181,242,61,0.16)" : "rgba(181,242,61,0.35)" }}
+      />
+      {mobile ? (
+        <div className="relative flex justify-center">
+          <PhoneFrame
+            className="transition-transform duration-700 ease-out group-hover:-translate-y-1.5"
+            style={{ height: "min(66vh, 600px)" }}
+          >
+            {media}
+          </PhoneFrame>
+        </div>
+      ) : (
+        <BrowserFrame address={address} className="relative">
+          {media}
+        </BrowserFrame>
+      )}
+    </div>
+  );
+}
+
+function ShowcaseSlide({
+  item,
+  index,
+  total,
+  address,
+}: {
+  item: ShowcaseItem;
+  index: number;
+  total: number;
+  address: string;
+}) {
+  const mediaLeft = index % 2 === 0;
+  const frame = pad(index + 1);
+  const kind = item.video ? "Recording" : item.device === "browser" ? "Browser" : "Mobile";
 
   const text = (
     <div className="flex flex-col justify-center">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="eyebrow">Frame {frame}</span>
+      <div className="flex items-center gap-4">
+        <OutlinedCount value={frame} color="rgba(18,18,16,0.22)" />
         {item.video && (
-          <span className="inline-flex items-center gap-1.5 chip-outline">
-            <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--purple)]" />
-            Recording
-          </span>
+          <Pill>
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#121210]" /> Recording
+          </Pill>
         )}
       </div>
-      <h3 className="display-h mt-4 text-[clamp(1.5rem,2.5vw,2.4rem)]">{item.title}</h3>
-      <p className="mt-4 text-base leading-[1.75] text-[color:var(--warmgray)] md:text-lg">
-        {item.body}
-      </p>
-      <div className="mt-6 h-px w-12 bg-[color:var(--purple-deep)]/30" />
+      <h3 className="display-h mt-4 text-[clamp(1.6rem,2.6vw,2.5rem)]">{item.title}</h3>
+      <p className="mt-4 text-base leading-[1.75] text-[color:var(--warmgray)] md:text-lg">{item.body}</p>
+      <div className="mt-6 flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--warmgray)]">
+        <span className="h-px w-10" style={{ background: LIME }} />
+        Frame {frame} / {pad(total)} · {kind}
+      </div>
     </div>
   );
 
   return (
     <Reveal>
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        {mediaLeft ? (
-          <>
-            <div className="lg:col-span-7">{media}</div>
-            <div className="lg:col-span-5">{text}</div>
-          </>
-        ) : (
-          <>
-            <div className="lg:col-span-5">{text}</div>
-            <div className="lg:col-span-7">{media}</div>
-          </>
-        )}
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+        <div className={`lg:col-span-7 ${mediaLeft ? "" : "lg:order-2"}`}>
+          <SlideMedia item={item} address={address} />
+        </div>
+        <div className={`lg:col-span-5 ${mediaLeft ? "" : "lg:order-1"}`}>{text}</div>
       </div>
     </Reveal>
   );
@@ -477,57 +507,59 @@ function ShowcaseSlide({ item, index, total }: { item: ShowcaseItem; index: numb
 
 /* ── Features ── */
 function FeaturesSection({ project }: { project: Project }) {
-  const total = project.features!.length;
-  return (
-    <section className="border-t border-[color:var(--border)] py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Reveal><div className="eyebrow">Features</div></Reveal>
-            <Reveal delay={0.08}>
-              <h2 className="display-h mt-5 text-[clamp(1.8rem,4vw,3.2rem)]">
-                What users can <em className="italic text-[color:var(--warmgray)]">do.</em>
-              </h2>
-            </Reveal>
-          </div>
-          <Reveal delay={0.12}>
-            <div className="font-display text-[4rem] leading-none text-[color:var(--purple-deep)]/20 md:text-[5rem]">
-              {String(total).padStart(2, "0")}
-            </div>
-          </Reveal>
-        </div>
+  const features = project.features!;
+  const total = features.length;
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {project.features!.map((feat, i) => {
+  return (
+    <section className="px-3 pb-20 md:px-6 md:pb-28">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionHead
+          title="What users can"
+          em="do."
+          aside={<OutlinedCount value={pad(total)} color="rgba(18,18,16,0.25)" />}
+        />
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feat, i) => {
             const Icon = FEATURE_ICONS[feat.icon] ?? Globe;
+            const tone = i === 4 ? "lime" : i === 0 || i === total - 1 ? "ink" : "paper";
+            const bg = tone === "lime" ? LIME : tone === "ink" ? INK : PAPER;
+            const fg = tone === "ink" ? CREAM : INK;
+            const muted = tone === "ink" ? "rgba(246,241,233,0.62)" : "rgba(18,18,16,0.62)";
             return (
-              <Reveal key={feat.title} delay={i * 0.05} className="h-full">
-                <motion.div
+              <Reveal key={feat.title} delay={(i % 3) * 0.05} className="h-full">
+                <motion.article
                   whileHover={{ y: -4 }}
                   transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white p-6 md:p-7"
+                  className="flex h-full flex-col rounded-[1.5rem] p-7"
+                  style={{ background: bg, color: fg }}
                 >
-                  <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[color:var(--purple)]/6 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:bg-[color:var(--purple)]/12" />
-                  <div className="relative">
-                    <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[color:var(--purple-deep)]/8 transition-transform duration-500 group-hover:-rotate-6">
-                      <Icon className="h-5 w-5 text-[color:var(--purple-deep)]" />
+                  <div className="flex items-start justify-between">
+                    <div
+                      className="inline-flex h-12 w-12 items-center justify-center rounded-2xl"
+                      style={tone === "lime" ? { background: INK, color: LIME } : { background: LIME, color: INK }}
+                    >
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <div className="font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--purple-deep)]">
-                      {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                    </div>
-                    <h3 className="mt-1.5 font-display text-xl">{feat.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[color:var(--warmgray)]">
-                      {feat.description}
-                    </p>
-                    {feat.tags && feat.tags.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {feat.tags.map((t) => (
-                          <span key={t} className="chip-lilac px-2 py-0.5 text-[11px]">{t}</span>
-                        ))}
-                      </div>
-                    )}
+                    <span className="font-mono text-[0.6rem] uppercase tracking-widest" style={{ color: muted }}>
+                      {pad(i + 1)} / {pad(total)}
+                    </span>
                   </div>
-                </motion.div>
+                  <h3 className="mt-6 font-display text-2xl">{feat.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed" style={{ color: muted }}>{feat.description}</p>
+                  {feat.tags && feat.tags.length > 0 && (
+                    <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                      {feat.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-wider"
+                          style={{ border: `1px solid ${tone === "ink" ? "rgba(246,241,233,0.15)" : "rgba(18,18,16,0.15)"}`, color: muted }}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </motion.article>
               </Reveal>
             );
           })}
@@ -540,31 +572,37 @@ function FeaturesSection({ project }: { project: Project }) {
 /* ── Architecture ── */
 function ArchitectureSection({ project }: { project: Project }) {
   return (
-    <section className="border-t border-[color:var(--border)] py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal><div className="eyebrow">Architecture</div></Reveal>
-        <Reveal delay={0.08}>
-          <h2 className="display-h mt-5 text-[clamp(1.8rem,4vw,3.2rem)]">
-            Under the <em className="italic text-[color:var(--warmgray)]">hood.</em>
-          </h2>
-        </Reveal>
-        <div className="mt-14 grid gap-4 md:grid-cols-2">
-          {project.architecture!.map((item, i) => {
-            const Icon = ARCH_ICONS[i % ARCH_ICONS.length];
-            return (
-              <Reveal key={item.label} delay={i * 0.05}>
-                <div className="flex gap-5 rounded-2xl border border-[color:var(--border)] bg-white p-6 md:p-7">
-                  <div className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--purple-deep)]/8">
-                    <Icon className="h-5 w-5 text-[color:var(--purple-deep)]" />
+    <section className="px-3 pb-20 md:px-6 md:pb-28">
+      <div
+        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] px-5 py-14 md:px-12 md:py-20"
+        style={{ background: INK, ...dots("rgba(246,241,233,0.06)") }}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full blur-[120px]"
+          style={{ background: "rgba(181,242,61,0.14)" }}
+        />
+        <div className="relative">
+          <SectionHead title="Under the" em="hood." onDark />
+          <div className="mt-12 grid gap-3 md:grid-cols-2">
+            {project.architecture!.map((item, i) => {
+              const Icon = ARCH_ICONS[i % ARCH_ICONS.length];
+              return (
+                <Reveal key={item.label} delay={(i % 2) * 0.06}>
+                  <div className="flex h-full gap-5 rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-7 transition-colors duration-300 hover:border-[#b5f23d]/50">
+                    <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl" style={{ background: LIME, color: INK }}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="font-mono text-[0.6rem] uppercase tracking-widest" style={{ color: LIME }}>{pad(i + 1)}</span>
+                      <h3 className="mt-1 font-display text-xl text-[#f6f1e9]">{item.label}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-white/60">{item.detail}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-display text-lg">{item.label}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[color:var(--warmgray)]">{item.detail}</p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -574,25 +612,18 @@ function ArchitectureSection({ project }: { project: Project }) {
 /* ── Capabilities ── */
 function CapabilitiesSection({ project }: { project: Project }) {
   return (
-    <section className="border-t border-[color:var(--border)] py-20 md:py-28">
-      <div className="mx-auto max-w-5xl px-6">
-        <Reveal><div className="eyebrow">Capabilities</div></Reveal>
-        <Reveal delay={0.08}>
-          <h2 className="display-h mt-5 text-[clamp(1.8rem,4vw,3.2rem)]">
-            Beyond the <em className="italic text-[color:var(--warmgray)]">core.</em>
-          </h2>
-        </Reveal>
-        <div className="mt-10 divide-y divide-[color:var(--border)] border-y border-[color:var(--border)]">
+    <section className="px-3 pb-20 md:px-6 md:pb-28">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionHead title="Beyond the" em="core." />
+        <div className="mt-10 border-t border-black/10">
           {project.capabilities!.map((cap, i) => (
-            <Reveal key={cap} delay={i * 0.04}>
-              <div className="group flex items-center gap-6 py-5">
-                <span className="w-8 shrink-0 font-mono text-[0.6rem] uppercase tracking-widest text-[color:var(--purple-deep)]">
-                  {String(i + 1).padStart(2, "0")}
+            <Reveal key={cap} delay={(i % 4) * 0.04}>
+              <div className="group flex items-center gap-5 border-b border-black/10 px-3 py-5 transition-colors duration-300 hover:bg-[#b5f23d] md:gap-8 md:px-6">
+                <span className="rounded-full px-2 py-0.5 font-mono text-[0.62rem] font-semibold transition-colors" style={{ background: LIME, color: INK }}>
+                  {pad(i + 1)}
                 </span>
-                <span className="font-display text-lg transition-all duration-400 group-hover:translate-x-1 group-hover:text-[color:var(--purple-deep)] md:text-xl">
-                  {cap}
-                </span>
-                <ChevronRight className="ml-auto h-4 w-4 text-[color:var(--warmgray)] opacity-0 transition-all duration-400 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                <span className="font-display text-lg transition-transform duration-300 group-hover:translate-x-1 md:text-2xl">{cap}</span>
+                <ArrowUpRight className="ml-auto h-5 w-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </div>
             </Reveal>
           ))}
@@ -604,28 +635,52 @@ function CapabilitiesSection({ project }: { project: Project }) {
 
 /* ── Next project ── */
 function NextProjectSection({ next }: { next: Project }) {
+  const { name, tagline } = splitTitle(next);
+  const { shots } = shotsFor(next);
+  const cover = shots[0];
+
   return (
-    <section className="border-t border-[color:var(--border)] py-24 md:py-36">
-      <div className="mx-auto max-w-5xl px-6">
-        <Reveal>
-          <div className="eyebrow">Next Up</div>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <Link
-            to="/projects/$id"
-            params={{ id: next.id }}
-            className="group mt-6 flex items-end justify-between gap-8"
-          >
-            <h2 className="display-h text-[clamp(2rem,5vw,4.2rem)] transition-colors duration-400 group-hover:text-[color:var(--purple-deep)]">
-              {next.title}
-            </h2>
-            <div className="mb-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[color:var(--border)] transition-all duration-400 group-hover:border-[color:var(--purple-deep)] group-hover:bg-[color:var(--purple-deep)] group-hover:text-white">
-              <ArrowRight className="h-5 w-5 text-[color:var(--warmgray)] transition-colors group-hover:text-white" />
+    <section className="px-3 pb-16 md:px-6 md:pb-24">
+      <Reveal>
+        <Link
+          to="/projects/$id"
+          params={{ id: next.id }}
+          className="group relative mx-auto grid max-w-[1400px] overflow-hidden rounded-[2rem] md:grid-cols-12"
+          style={{ background: LIME, color: INK }}
+        >
+          <div className="relative z-10 flex min-h-[20rem] flex-col justify-end p-8 md:col-span-6 md:min-h-[28rem] md:p-14">
+            <div>
+              <h2 className="font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-[0.9] tracking-tight">{name}</h2>
+              <p className="mt-3 font-display text-[clamp(1.1rem,2vw,1.6rem)] italic text-black/60">{tagline}</p>
+              <span
+                className="mt-8 inline-flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-500 group-hover:translate-x-2"
+                style={{ background: INK, color: LIME }}
+              >
+                <ArrowRight className="h-6 w-6" />
+              </span>
             </div>
-          </Link>
-        </Reveal>
-      </div>
+          </div>
+          {cover && (
+            <div className="relative min-h-[16rem] md:col-span-6">
+              {cover.device === "mobile" ? (
+                <PhoneFrame
+                  className="absolute right-[18%] top-[10%] rotate-6 transition-transform duration-700 ease-out group-hover:-translate-y-3 group-hover:rotate-3"
+                  style={{ height: "115%" }}
+                >
+                  <img src={cover.src} alt="" loading="lazy" className="block h-full w-full object-cover object-top" />
+                </PhoneFrame>
+              ) : (
+                <BrowserFrame
+                  address={addressFor(next)}
+                  className="absolute left-[4%] top-[14%] w-[120%] -rotate-3 transition-transform duration-700 ease-out group-hover:-translate-y-3 group-hover:-rotate-1"
+                >
+                  <img src={cover.src} alt="" loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
+                </BrowserFrame>
+              )}
+            </div>
+          )}
+        </Link>
+      </Reveal>
     </section>
   );
 }
-

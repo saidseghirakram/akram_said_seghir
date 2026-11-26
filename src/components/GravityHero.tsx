@@ -21,17 +21,17 @@ const PILLS: PillDef[] = [
   { label: "AI & ML",        icon: Sparkles,    bg: "#93C5FD", fg: "#0a2050", w: 148, h: 48 },
   { label: "SAAS BUILDER",   icon: Layers,      bg: "#6ED6C8", fg: "#062320", w: 185, h: 48 },
   { label: "MOBILE APPS",    icon: Cpu,         bg: "#FDA4AF", fg: "#3d0010", w: 178, h: 48 },
-  { label: "NODE.JS",        icon: Server,      bg: "#C4B5FD", fg: "#2d1b6b", w: 148, h: 48 },
-  { label: "OPEN SOURCE",    icon: Code2,       bg: "#e9d8fd", fg: "#44337a", w: 178, h: 48 },
-  { label: "SCALABLE SYS",   icon: Zap,         bg: "#6EE7B7", fg: "#0a2d1e", w: 182, h: 48 },
+  { label: "NODE.JS",        icon: Server,      bg: "#eefcc6", fg: "#2d5a00", w: 148, h: 48 },
+  { label: "OPEN SOURCE",    icon: Code2,       bg: "#b5f23d", fg: "#1a1614", w: 178, h: 48 },
+  { label: "SCALABLE SYS",   icon: Zap,         bg: "#c8f135", fg: "#1a1614", w: 182, h: 48 },
   // ── icon-only circles ───────────────────────────────────────────────
   { icon: Rocket,     bg: "#FF6B6B", fg: "#fff",    w: 56, h: 56 },
-  { icon: Star,       bg: "#FFD93D", fg: "#3a2900", w: 56, h: 56 },
+  { icon: Star,       bg: "#b5f23d", fg: "#1a1614", w: 56, h: 56 },
   { icon: Terminal,   bg: "#1a1a2e", fg: "#6EE7B7", w: 56, h: 56 },
   { icon: Database,   bg: "#4ECDC4", fg: "#062320", w: 56, h: 56 },
   { icon: GitBranch,  bg: "#A8E6CF", fg: "#0a2d1e", w: 56, h: 56 },
   { icon: Flame,      bg: "#FF8C42", fg: "#fff",    w: 56, h: 56 },
-  { icon: Bot,        bg: "#7C83FD", fg: "#fff",    w: 56, h: 56 },
+  { icon: Bot,        bg: "#c8f135", fg: "#1a1614", w: 56, h: 56 },
 ];
 
 export function GravityHero() {

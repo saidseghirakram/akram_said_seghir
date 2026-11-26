@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { Reveal } from "@/components/Reveal";
+import { LIME, pad } from "@/components/Brand";
 
 const GROUPS: { label: string; items: string[] }[] = [
   { label: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"] },
@@ -11,32 +12,26 @@ const GROUPS: { label: string; items: string[] }[] = [
 
 export function SkillsCloud() {
   return (
-    <div className="border-t border-[color:var(--border)]">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {GROUPS.map((g, gi) => (
-        <div
-          key={g.label}
-          className="grid border-b border-[color:var(--border)] py-8 md:grid-cols-[220px_1fr] md:gap-16 md:py-11"
-        >
-          {/* category */}
-          <div className="eyebrow mb-5 pt-1 md:mb-0">{g.label}</div>
-
-          {/* skills */}
-          <div className="flex flex-wrap gap-x-7 gap-y-2">
-            {g.items.map((s, i) => (
-              <motion.span
-                key={s}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: gi * 0.03 + i * 0.05 }}
-                whileHover={{ x: 3, color: "var(--purple-deep)" }}
-                className="cursor-default font-display text-[clamp(1.35rem,2.2vw,1.75rem)] leading-snug text-[color:var(--ink)] transition-colors duration-200"
-              >
-                {s}
-              </motion.span>
-            ))}
+        <Reveal key={g.label} delay={(gi % 3) * 0.05} className="h-full">
+          <div className="h-full rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 transition-colors duration-300 hover:border-[#b5f23d]/50 md:p-7">
+            <div className="flex items-center justify-between font-mono text-[0.62rem] uppercase tracking-widest">
+              <span style={{ color: LIME }}>{g.label}</span>
+              <span className="text-white/40">{pad(g.items.length)}</span>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {g.items.map((s) => (
+                <span
+                  key={s}
+                  className="cursor-default rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80 transition-colors duration-200 hover:border-[#b5f23d] hover:bg-[#b5f23d] hover:text-[#121210]"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       ))}
     </div>
   );

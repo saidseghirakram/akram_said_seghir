@@ -23,9 +23,9 @@ export function PageFooter() {
     <footer id="contact" className="relative overflow-hidden">
       {/* ── CTA ZONE (dark) ── */}
       <div className="relative overflow-hidden bg-[#0f0d0b] px-6 py-28 md:py-40">
-        {/* Purple glow blobs */}
-        <div className="pointer-events-none absolute left-1/4 top-1/3 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--purple-deep)]/20 blur-[120px]" />
-        <div className="pointer-events-none absolute right-1/4 bottom-0 h-[300px] w-[300px] rounded-full bg-[color:var(--purple-electric)]/12 blur-[80px]" />
+        {/* Lime glow blobs */}
+        <div className="pointer-events-none absolute left-1/4 top-1/3 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]" style={{ background: "rgba(181,242,61,0.08)" }} />
+        <div className="pointer-events-none absolute right-1/4 bottom-0 h-[300px] w-[300px] rounded-full blur-[80px]" style={{ background: "rgba(141,201,0,0.07)" }} />
 
         {/* Oversized background word */}
         <div
@@ -42,18 +42,12 @@ export function PageFooter() {
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <Reveal>
-            <p className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-white/30">
-              Available for new projects
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.08}>
             <h2
-              className="display-h mt-6 text-white"
+              className="display-h text-white"
               style={{ fontSize: "clamp(3rem,8vw,7rem)", lineHeight: 1 }}
             >
               Have an{" "}
-              <em className="italic text-[color:var(--purple-electric)]">idea?</em>
+              <em className="italic" style={{ color: "#b5f23d" }}>idea?</em>
               <br />
               Let's build it.
             </h2>
@@ -73,7 +67,10 @@ export function PageFooter() {
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.3 }}
-                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-4 font-medium text-[#0f0d0b] shadow-[0_0_40px_rgba(168,85,247,0.3)] transition-shadow hover:shadow-[0_0_60px_rgba(168,85,247,0.5)]"
+                className="inline-flex items-center gap-2.5 rounded-full px-7 py-4 font-semibold text-[#1a1614] transition-shadow"
+                style={{ background: "#b5f23d", boxShadow: "0 0 40px rgba(181,242,61,0.35)" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = "0 0 70px rgba(181,242,61,0.55)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = "0 0 40px rgba(181,242,61,0.35)"; }}
               >
                 <Mail className="h-4 w-4" />
                 Let's Work Together
@@ -108,16 +105,12 @@ export function PageFooter() {
             {/* Brand */}
             <div>
               <a href="/" className="font-display text-2xl text-white/90 tracking-tight">
-                Akram<span className="text-[color:var(--purple-electric)]">4</span>Dev
+                Akram<span style={{ color: "#b5f23d" }}>4</span>Dev
               </a>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/35">
                 Software Engineer & Product Builder based in Algeria, Médéa. Building scalable
                 digital products since 2021.
               </p>
-              <div className="mt-5 inline-flex items-center gap-2 text-xs text-white/30">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
-                Available for new projects
-              </div>
             </div>
 
             {/* Pages */}

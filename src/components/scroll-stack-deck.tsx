@@ -194,7 +194,7 @@ export function ScrollStackDeck({
         ref={containerRef}
         aria-label="Stacked project showcase"
         className="relative w-full"
-        style={{ height: `${projects.length * 80}vh` }}
+        style={{ height: `${projects.length * 45 + 55}vh` }}
       >
         <div className="pointer-events-none sticky top-0 flex h-screen min-h-screen w-full items-start justify-center px-3 pt-20 md:px-6 md:pt-24">
           <div className="pointer-events-auto relative h-[min(76vh,36rem)] w-full max-w-[1400px] overflow-visible md:h-[min(calc(100vh-8rem),48rem)]">

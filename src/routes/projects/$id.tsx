@@ -23,6 +23,11 @@ import {
   Languages,
   Trophy,
   GraduationCap,
+  Compass,
+  Ticket,
+  Receipt,
+  Route as RouteIcon,
+  Bell,
 } from "lucide-react";
 import { Grain } from "@/components/Grain";
 import { Nav } from "@/components/Nav";
@@ -53,6 +58,7 @@ export const Route = createFileRoute("/projects/$id")({
 const FEATURE_ICONS: Record<string, React.FC<{ className?: string }>> = {
   plane: Plane, building: Building2, package: Package, car: Car,
   stamp: Stamp, smartphone: Smartphone, wallet: Wallet, bot: Bot, film: Film,
+  compass: Compass, ticket: Ticket, receipt: Receipt, route: RouteIcon, languages: Languages, bell: Bell,
 };
 
 const ARCH_ICONS: React.FC<{ className?: string }>[] = [

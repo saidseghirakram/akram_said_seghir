@@ -53,12 +53,6 @@ const BIO_TONES = ["paper", "ink", "lime", "paper"] as const;
 
 const TIMELINE = [
   {
-    date: "2023 · 2025",
-    role: "Master in System Information",
-    place: "University Yahia Fares, Médéa",
-    body: "Advanced studies in software engineering and system information — specialising in distributed systems, AI integration and product architecture.",
-  },
-  {
     date: "2023 · Present",
     role: "Founder & Lead Organiser",
     place: "Techverse",
@@ -71,7 +65,19 @@ const TIMELINE = [
     body: "Shipped full-stack web and mobile products for clients across MENA and Europe. Focused on React, React Native, Node.js and AI integrations — always aiming for real business impact.",
   },
   {
-    date: "2020 · 2023",
+    date: "Oct 2025 · Nov 2026",
+    role: "Frontend Lead",
+    place: "Fennec Booking",
+    body: "Led the frontend of a travel super-app for 13 months, from first commit to 15K+ downloads on iOS and Android. Built 8+ product lines (flights, hotels, e-visa, wallet, AI assistant) with multilingual RTL support.",
+  },
+  {
+    date: "2023 · Jul 2025",
+    role: "Master in Software Engineering · Ranked 1st",
+    place: "University Yahia Fares, Médéa",
+    body: "Graduated major of promotion (1st in class). Diploma recognised under an international agreement. Final-year project: an AI-powered psychology platform for mental health professionals.",
+  },
+  {
+    date: "2020 · Jun 2023",
     role: "Bachelor in System Information",
     place: "University Yahia Fares, Médéa",
     body: "Foundation in algorithms, data structures and software systems. Graduated with distinction and immediately moved into freelance and community work.",

@@ -134,15 +134,15 @@ export const PROJECTS: Project[] = [
     solution:
       "Architected and built the entire frontend platform from scratch as Lead Frontend Developer. A cross-platform mobile app (Android & iOS) with feature-based architecture spanning 8+ product lines, real-time support, a digital wallet, and multilingual support with RTL. Shipped to the App Store and Google Play.",
     stack: [],
-    highlights: ["Frontend Lead", "Built end-to-end from scratch"],
+    highlights: ["Frontend Lead · 13 months", "15K+ downloads", "Built end-to-end from scratch"],
     impact:
-      "A complete travel ecosystem in users' pockets, serving the Algerian market. One codebase, one team vision, one app for every travel need. Available on both App Store and Google Play.",
+      "15K+ downloads across iOS and Android. Led the frontend for 13 months: a complete travel ecosystem in users' pockets, one codebase and one app for every travel need, live on the App Store and Google Play.",
     gradient: "linear-gradient(135deg,#5b21b6 0%,#a855f7 35%,#f6f1e9 100%)",
     cover: { device: "mobile", seed: 16, accent: "#7c3aed" },
     coverImage: "/projectsPhoto/fennecbooking/homepage.png",
     meta: {
-      role: "Lead Frontend Developer",
-      year: "2024 · 2025",
+      role: "Frontend Lead",
+      year: "Oct 2025 · Nov 2026",
       client: "Travel Fintech Startup",
       platform: "iOS & Android",
     },
@@ -398,8 +398,162 @@ export const PROJECTS: Project[] = [
     ],
   },
 {
-    id: "psych-ai",
+    id: "bouraq",
     n: "03",
+    title: "Bouraq: Every Travel Offer, One App",
+    category: "Mobile Application",
+    problem:
+      "Algerian travel agencies publish their trips across scattered Facebook pages and phone calls. Travellers can't compare offers, don't know if a seat is really held, and lose track of their booking between the deposit and departure day.",
+    solution:
+      "A cross-platform client app built with React Native and Expo that gathers offers from many agencies in one place. Travellers browse, filter, and hold seats with a 1,000 DA deposit per traveller, upload the payment receipt, and follow each booking through a six-step timeline until the agency contact unlocks. They can also request a custom trip and let agencies come to them. 41 screens across 7 flows, in French, Arabic (full RTL) and English.",
+    stack: ["React Native", "Expo", "REST API", "Push Notifications (FCM)", "i18n · RTL"],
+    highlights: ["41 screens", "React Native · Expo", "FR · AR · EN with RTL"],
+    impact:
+      "One app replacing a dozen agency pages: compare trips from Timimoun to Istanbul, hold a seat for a small deposit, and see exactly where every booking stands, from request to departure.",
+    gradient: "linear-gradient(135deg,#3B2283 0%,#5A3FB8 45%,#ECE7FB 100%)",
+    cover: { device: "mobile", seed: 17, accent: "#3B2283" },
+    coverImage: "/projectsPhoto/bouraq/10-home.jpg",
+    meta: {
+      role: "Mobile Developer",
+      year: "2026",
+      client: "Travel Marketplace · Algeria",
+      platform: "iOS & Android",
+    },
+    features: [
+      {
+        icon: "compass",
+        title: "Discover",
+        description:
+          "Home with destination stories and a swipeable deck of weekly picks, Explore in list or grid, and full-screen filters that count results live.",
+        tags: ["Stories", "Card deck", "Live filters"],
+      },
+      {
+        icon: "ticket",
+        title: "Book with a deposit",
+        description:
+          "Three-step checkout: travellers prefilled from the profile, a payment method with a copyable account number, and slide-to-confirm so nobody books by accident.",
+        tags: ["Travellers", "CIB / transfer", "Slide to confirm"],
+      },
+      {
+        icon: "receipt",
+        title: "Receipt upload",
+        description:
+          "Photograph the deposit receipt; type and size are validated before upload, and the agency contact unlocks once it's approved.",
+        tags: ["Camera", "Validation", "Agency unlock"],
+      },
+      {
+        icon: "route",
+        title: "Trip tracking",
+        description:
+          "Every booking is a boarding-pass ticket with a six-step timeline from requested to completed, with a status told apart by fill, not colour.",
+        tags: ["6-step timeline", "Status pills", "Tickets"],
+      },
+      {
+        icon: "plane",
+        title: "Plan your own trip",
+        description:
+          "Request a custom trip with destination, dates, travellers, a budget slider and notes. Agencies answer, and team notes show on each request.",
+        tags: ["Custom requests", "Budget slider", "Team notes"],
+      },
+      {
+        icon: "bell",
+        title: "Notifications",
+        description:
+          "Push notifications grouped by day. A deposit that is due is outlined and opens the receipt screen directly.",
+        tags: ["FCM push", "Grouped by day", "Deep links"],
+      },
+      {
+        icon: "languages",
+        title: "Three languages",
+        description:
+          "French, Arabic and English chosen on first launch. The whole layout mirrors in RTL, while prices and booking codes keep Western digits.",
+        tags: ["FR", "AR · RTL", "EN"],
+      },
+    ],
+    architecture: [
+      {
+        label: "React Native + Expo",
+        detail:
+          "One codebase for iOS and Android, with camera and image picking for receipts, secure token storage and push notifications through Expo.",
+      },
+      {
+        label: "Full REST API coverage",
+        detail:
+          "Every client endpoint has a screen: auth, profile, offers, tags, reviews, bookings, deposit receipts, custom trips and notifications.",
+      },
+      {
+        label: "Guest-first navigation",
+        detail:
+          "Anyone can browse without an account. Protected actions show a sign-in sheet or wall instead of a dead end.",
+      },
+      {
+        label: "A two-colour design system",
+        detail:
+          "Purple and white only, taken from the logo. Booking states use fill and outline instead of extra colours, and one flight-path motif ties the screens together.",
+      },
+    ],
+    showcase: [
+      { seed: 1001, device: "mobile", chapter: "First Launch", title: "Splash", body: "The white Bouraq logo centred on the brand purple. If the server is asleep, an offline state appears here.", image: "/projectsPhoto/bouraq/01-splash.jpg" },
+      { seed: 1002, device: "mobile", title: "Every agency's offers, in one app", body: "First onboarding page: compare trips across Algeria and abroad, from Timimoun to Istanbul.", image: "/projectsPhoto/bouraq/02-onboarding-1.jpg" },
+      { seed: 1003, device: "mobile", title: "Hold your seat for 1,000 DA", body: "The deposit model explained before checkout: pay a small amount per traveller, upload the receipt, settle the rest with the agency.", image: "/projectsPhoto/bouraq/03-onboarding-2.jpg" },
+      { seed: 1004, device: "mobile", title: "Language first", body: "Pick Français, العربية or English, then create an account, sign in, or browse as a guest.", image: "/projectsPhoto/bouraq/04-onboarding-start.jpg" },
+      { seed: 1005, device: "mobile", chapter: "Account", title: "Sign in", body: "Email or phone sign-in. Guests can skip straight to browsing.", image: "/projectsPhoto/bouraq/05-sign-in.jpg" },
+      { seed: 1006, device: "mobile", title: "Sign up · who you are", body: "Step one of two: name, an Algerian phone number with the +213 prefix, and an optional gender.", image: "/projectsPhoto/bouraq/06-sign-up-you.jpg" },
+      { seed: 1007, device: "mobile", title: "Sign up · secure your account", body: "An email that's already registered is explained inline with a link to sign in, and a strength meter sits under the password.", image: "/projectsPhoto/bouraq/07-sign-up-security.jpg" },
+      { seed: 1008, device: "mobile", title: "Forgot password", body: "Field errors show a dashed red border and one short line of help.", image: "/projectsPhoto/bouraq/08-forgot-password.jpg" },
+      { seed: 1009, device: "mobile", title: "Reset password", body: "Six code boxes, a resend countdown, a new password, then straight back into the app.", image: "/projectsPhoto/bouraq/09-reset-password.jpg" },
+      { seed: 1010, device: "mobile", chapter: "Discover", title: "Home", body: "A purple header with the flight-path motif, a search bar overlapping it, destination story rings (the first one starts a custom trip) and this week's picks as a swipeable card deck.", image: "/projectsPhoto/bouraq/10-home.jpg" },
+      { seed: 1011, device: "mobile", title: "Home · browse by kind", body: "A bento grid of trips, special offers and activities with live counts, then the entry to plan your own trip.", image: "/projectsPhoto/bouraq/11-home-scrolled.jpg" },
+      { seed: 1012, device: "mobile", title: "Explore", body: "Type tabs with counts and large postcards showing a price sticker, duration and remaining seats.", image: "/projectsPhoto/bouraq/12-explore.jpg" },
+      { seed: 1013, device: "mobile", title: "Explore · grid", body: "The toggle at the top right switches to a two-column grid for faster scanning.", image: "/projectsPhoto/bouraq/13-explore-grid.jpg" },
+      { seed: 1014, device: "mobile", title: "Filters", body: "Full screen: type tiles, location suggestions, mood tags and a seats-available toggle. The button counts results live.", image: "/projectsPhoto/bouraq/14-filters.jpg" },
+      { seed: 1015, device: "mobile", title: "Offer details", body: "Photo, type and rating, three key facts and the agency, then About, Itinerary and Reviews tabs above a floating book bar.", image: "/projectsPhoto/bouraq/15-offer-details.jpg" },
+      { seed: 1016, device: "mobile", title: "Offer · about", body: "What's included and the offer's tags. Tapping a tag opens Explore filtered by it.", image: "/projectsPhoto/bouraq/16-offer-about.jpg" },
+      { seed: 1017, device: "mobile", title: "Offer · itinerary", body: "The day-by-day plan laid out as a timeline.", image: "/projectsPhoto/bouraq/17-offer-itinerary.jpg" },
+      { seed: 1018, device: "mobile", title: "Offer · reviews", body: "Average score, rating spread, your own rating card and other travellers' reviews. The comment box appears once you pick stars.", image: "/projectsPhoto/bouraq/18-offer-reviews.jpg" },
+      { seed: 1019, device: "mobile", title: "Guest sheet", body: "A guest who taps Book now gets a sign-in sheet instead of a dead end.", image: "/projectsPhoto/bouraq/19-guest-sheet.jpg" },
+      { seed: 1020, device: "mobile", chapter: "Booking", title: "1 · Travellers", body: "The progress bar follows the flight path. One traveller card is open at a time, and the first is filled from your profile.", image: "/projectsPhoto/bouraq/20-book-travellers.jpg" },
+      { seed: 1021, device: "mobile", title: "2 · Payment", body: "Three payment methods. The chosen one opens into a purple card with the account number ready to copy.", image: "/projectsPhoto/bouraq/21-book-payment.jpg" },
+      { seed: 1022, device: "mobile", title: "3 · Confirm", body: "Price breakdown, what's paid later at the agency, and the deposit. Accept the terms, then slide to confirm.", image: "/projectsPhoto/bouraq/22-book-confirm.jpg" },
+      { seed: 1023, device: "mobile", title: "Seats requested", body: "A boarding-pass ticket with the booking code and one clear next step.", image: "/projectsPhoto/bouraq/23-booked.jpg" },
+      { seed: 1024, device: "mobile", title: "Deposit receipt", body: "Amount and account first, then the photo. File type and size are checked before upload.", image: "/projectsPhoto/bouraq/24-deposit-receipt.jpg" },
+      { seed: 1025, device: "mobile", chapter: "My Trips", title: "My trips", body: "Each ticket shows its status, the price and the one next step.", image: "/projectsPhoto/bouraq/25-my-trips.jpg" },
+      { seed: 1026, device: "mobile", title: "No trips yet", body: "An empty state with an icon and a single action.", image: "/projectsPhoto/bouraq/26-no-trips.jpg" },
+      { seed: 1027, device: "mobile", title: "Booking · deposit due", body: "The upload card sits above the progress timeline so the next action is obvious.", image: "/projectsPhoto/bouraq/27-booking-deposit-due.jpg" },
+      { seed: 1028, device: "mobile", title: "Booking · progress", body: "Six steps from requested to completed, the travellers, then buttons for the receipt and the offer.", image: "/projectsPhoto/bouraq/28-booking-progress.jpg" },
+      { seed: 1029, device: "mobile", title: "Agency unlocked", body: "Once the deposit is approved, the agency's contact details appear.", image: "/projectsPhoto/bouraq/29-agency-unlocked.jpg" },
+      { seed: 1030, device: "mobile", chapter: "Plan Your Own Trip", title: "Request form", body: "Destination, a date range and the number of travellers.", image: "/projectsPhoto/bouraq/30-request-form.jpg" },
+      { seed: 1031, device: "mobile", title: "Budget and notes", body: "A budget slider with quick amounts and a notes field of up to 3,000 characters.", image: "/projectsPhoto/bouraq/31-budget-notes.jpg" },
+      { seed: 1032, device: "mobile", title: "My requests", body: "Each request shows its state, plus notes from the team when there are any.", image: "/projectsPhoto/bouraq/32-my-requests.jpg" },
+      { seed: 1033, device: "mobile", chapter: "Account & Profile", title: "Saved", body: "A two-column photo mosaic with alternating heights, kept on the device.", image: "/projectsPhoto/bouraq/33-saved.jpg" },
+      { seed: 1034, device: "mobile", title: "Notifications", body: "Grouped by day. A deposit that's due is outlined and opens the receipt screen.", image: "/projectsPhoto/bouraq/34-notifications.jpg" },
+      { seed: 1035, device: "mobile", title: "No notifications", body: "A calm empty state.", image: "/projectsPhoto/bouraq/35-no-notifications.jpg" },
+      { seed: 1036, device: "mobile", title: "Profile", body: "Counts for trips, saved offers and requests, then the account links.", image: "/projectsPhoto/bouraq/36-profile.jpg" },
+      { seed: 1037, device: "mobile", title: "Guest profile", body: "Guests can sign in, create an account or change the language.", image: "/projectsPhoto/bouraq/37-guest-profile.jpg" },
+      { seed: 1038, device: "mobile", title: "Sign-in wall", body: "My trips, custom trips and notifications show this to guests.", image: "/projectsPhoto/bouraq/38-sign-in-wall.jpg" },
+      { seed: 1039, device: "mobile", title: "Personal details", body: "Email is locked. Save stays disabled until something actually changes.", image: "/projectsPhoto/bouraq/39-personal-details.jpg" },
+      { seed: 1040, device: "mobile", title: "Password & security", body: "Change your password, sign out, or deactivate the account.", image: "/projectsPhoto/bouraq/40-password-security.jpg" },
+      { seed: 1041, device: "mobile", title: "Deactivate", body: "To confirm, you type your email, so it never happens by accident.", image: "/projectsPhoto/bouraq/41-deactivate.jpg" },
+    ],
+    stats: [
+      { value: "41", label: "Screens" },
+      { value: "7", label: "Flows" },
+      { value: "3", label: "Languages" },
+    ],
+    capabilities: [
+      "Guest browsing with sign-in sheets instead of dead ends",
+      "Offer search, type tabs and live-count filters",
+      "Reviews with rating spread and inline comments",
+      "Three-step booking with slide-to-confirm",
+      "Deposit receipt upload with file validation",
+      "Six-step booking timeline and agency unlock",
+      "Custom trip requests with budget and notes",
+      "Push notifications, FR · AR · EN with full RTL",
+    ],
+  },
+{
+    id: "psych-ai",
+    n: "04",
     title: "Psychology AI Platform",
     category: "SaaS",
     problem:
@@ -415,10 +569,10 @@ export const PROJECTS: Project[] = [
     coverImage: "/projectsPhoto/psychology/1.png",
     meta: {
       role: "Product Engineer",
-      year: "2024",
-      client: "Health Startup",
+      year: "2025",
+      client: "Yahia Fares University, Médéa",
       platform: "Web",
-      degree: "Final Year Project, Master (Software Engineering)",
+      degree: "Final Year Project, Master in Software Engineering (ranked 1st)",
     },
     showcase: [
       {
@@ -481,95 +635,140 @@ export const PROJECTS: Project[] = [
   },
 {
     id: "dashboard-management",
-    n: "04",
-    title: "Dashboard Management",
+    n: "05",
+    title: "AdminX: E-commerce Admin Dashboard",
     category: "Dashboard",
     problem:
-      "A single place to run an online business: track what's selling, who's buying, and where things stand, without jumping between tools.",
+      "Running an online store means jumping between tools: one for sales, one for customers, one for support tickets, another for logs. Teams need one place to see what's selling, who's buying and what needs attention.",
     solution:
-      "Built a full admin dashboard frontend covering the whole back-office: an overview home, realtime-looking analytics, orders, products, users, reports, third-party integrations, and a settings panel.",
+      "Designed and built AdminX, a complete back-office frontend: a KPI overview, analytics with three views, orders, products, users, reports, activity logs, support tickets, third-party integrations and a four-tab settings panel. Every list has search, filters and pagination, and every page opens on its own KPI row, all in one dark, neon-accented design system.",
     stack: ["Vite", "TypeScript", "React", "shadcn-ui", "Tailwind CSS"],
+    highlights: ["10 modules", "20+ charts & tables", "Dark design system"],
     impact:
-      "A clean, complete management UI over dummy data, demonstrating the information architecture, data visualization, and scalable component patterns a real SaaS dashboard needs.",
+      "A production-shaped admin UI over sample data that shows the information architecture, data visualisation and reusable component patterns a real SaaS back-office needs.",
     live: "https://synth-admin-ui.vercel.app/",
-    gradient: "linear-gradient(135deg,#1d4ed8 0%,#0f172a 100%)",
+    gradient: "linear-gradient(135deg,#0b0b0b 0%,#14532d 55%,#22ff88 100%)",
     cover: { device: "browser", seed: 16 },
-    coverImage: "/projectsPhoto/admin-dashboard/home.png",
+    coverImage: "/projectsPhoto/admin-dashboard/01-home.jpg",
     meta: {
       role: "Frontend Developer",
       year: "2025",
       client: "Personal Project",
       platform: "Web",
     },
-    showcase: [
+    stats: [
+      { value: "10", label: "Modules" },
+      { value: "4", label: "Settings tabs" },
+      { value: "8", label: "Integration categories" },
+    ],
+    features: [
       {
-        seed: 701,
-        device: "browser",
-        title: "Overview at a glance",
-        body: "The home screen leads with the numbers that matter: revenue, volume and activity, with the day's highlights and quick actions close at hand.",
-        image: "/projectsPhoto/admin-dashboard/home.png",
+        icon: "package",
+        title: "KPI overview",
+        description:
+          "Users, revenue, visitors and sessions with period-over-period change, visitor analytics by week, month or year, revenue by category, and recent orders, users and notifications.",
+        tags: ["KPI cards", "Week / Month / Year", "Live feed"],
       },
       {
-        seed: 702,
-        device: "browser",
-        title: "Advanced Analytics",
-        body: "Interactive charts and filters turn the raw metrics into trends you can actually read: traffic, sales and conversions over time.",
-        image: "/projectsPhoto/admin-dashboard/analytics.png",
+        icon: "film",
+        title: "Analytics",
+        description:
+          "Three views: Overview (visitor trend, devices, conversion), Audience (traffic sources) and Behavior (engagement by page, views vs clicks).",
+        tags: ["Area · bar · donut", "3 tabs", "Export"],
       },
       {
-        seed: 703,
-        device: "browser",
-        title: "Orders",
-        body: "Every order in one searchable table. Status, payment, customer and amount, with row-level actions for the full fulfillment flow.",
-        image: "/projectsPhoto/admin-dashboard/orders.png",
+        icon: "car",
+        title: "Orders, products, users",
+        description:
+          "Data tables with search, status and category filters, coloured status badges, row actions and pagination.",
+        tags: ["Search", "Filters", "Pagination"],
       },
       {
-        seed: 704,
-        device: "browser",
-        title: "Products",
-        body: "A manageable catalog with inventory, pricing and visibility toggles. Edit and restock without leaving the list.",
-        image: "/projectsPhoto/admin-dashboard/products.png",
-      },
-      {
-        seed: 705,
-        device: "browser",
-        title: "Users",
-        body: "Customer accounts with roles, activity and status, so the team can support, monitor or restrict access in a couple of clicks.",
-        image: "/projectsPhoto/admin-dashboard/users.png",
-      },
-      {
-        seed: 706,
-        device: "browser",
+        icon: "stamp",
         title: "Reports",
-        body: "Long-horizon reporting: exports, summaries and printable breakdowns for finance and operations reviews.",
-        image: "/projectsPhoto/admin-dashboard/reports.png",
+        description:
+          "Monthly sales, sales trends and revenue breakdown by category, with a list of generated reports to view or download.",
+        tags: ["Sales overview", "Revenue breakdown", "Download"],
       },
       {
-        seed: 707,
-        device: "browser",
+        icon: "bot",
+        title: "Support & activity logs",
+        description:
+          "Support tickets with priority and status, plus an audit trail of every action by user, resource, IP and time.",
+        tags: ["Tickets", "Priorities", "Audit trail"],
+      },
+      {
+        icon: "plane",
         title: "Integrations",
-        body: "Third-party services connected side by side. Each one shows its status, key and sync controls, so the stack stays glued together.",
-        image: "/projectsPhoto/admin-dashboard/integration.png",
+        description:
+          "Stripe, Google Analytics, Mailchimp, Slack, Zendesk, HubSpot, AWS and Shopify as cards with status, sync toggles and category filters.",
+        tags: ["8 categories", "Toggles", "Featured"],
+      },
+    ],
+    architecture: [
+      {
+        label: "Component system",
+        detail:
+          "Built on shadcn/ui and Tailwind: one set of cards, tables, badges, tabs and filters reused across all ten modules, so every page reads the same way.",
       },
       {
-        seed: 708,
-        device: "browser",
-        title: "Settings",
-        body: "The back-office's control room: workspace, billing, team permissions and preferences, all in a single settings panel.",
-        image: "/projectsPhoto/admin-dashboard/settings.png",
+        label: "Consistent page anatomy",
+        detail:
+          "Every module follows the same structure: a title, a row of four KPI cards, then the main table or chart with its own search and filters.",
       },
+      {
+        label: "Data visualisation",
+        detail:
+          "Line, area, bar, horizontal bar, pie and donut charts with legends and tooltips, all themed to the dark palette and neon accent.",
+      },
+      {
+        label: "Typed client-side app",
+        detail:
+          "A React + TypeScript single-page app on Vite with client-side routing and typed sample data, ready to plug into a real API.",
+      },
+    ],
+    capabilities: [
+      "KPI cards with period-over-period trends on every page",
+      "Visitor analytics switchable by week, month and year",
+      "Searchable, filterable and paginated data tables",
+      "Status filters and coloured status badges",
+      "Notifications dropdown from the header",
+      "Reports with revenue breakdown and downloads",
+      "Audit log of user actions with IP and timestamps",
+      "Integrations hub with category filters and sync toggles",
+    ],
+    showcase: [
+      { seed: 701, device: "browser", chapter: "Overview & Analytics", title: "Dashboard", body: "Four KPI cards (users, revenue, monthly visitors, active sessions), visitor analytics switchable by week, month or year, revenue by category, monthly sales, recent orders, latest users and notifications, all on one screen.", image: "/projectsPhoto/admin-dashboard/01-home.jpg" },
+      { seed: 702, device: "browser", title: "Analytics · overview", body: "Total visitors, conversion rate, average session and bounce rate, then a visitor-trend area chart, device usage as a donut and conversion rate by month.", image: "/projectsPhoto/admin-dashboard/02-analytics.jpg" },
+      { seed: 703, device: "browser", title: "Analytics · audience", body: "Where visitors come from: traffic sources ranked as horizontal bars.", image: "/projectsPhoto/admin-dashboard/03-analytics-audience.jpg" },
+      { seed: 704, device: "browser", title: "Analytics · behavior", body: "User engagement per page, with views and clicks plotted together to show where attention drops off.", image: "/projectsPhoto/admin-dashboard/04-analytics-behavior.jpg" },
+      { seed: 705, device: "browser", chapter: "Commerce", title: "Orders", body: "Total, processing, delivered and cancelled orders up top, then a searchable orders table with customer, date, items, amount and a coloured status badge.", image: "/projectsPhoto/admin-dashboard/05-orders.jpg" },
+      { seed: 706, device: "browser", title: "Filter by status", body: "A status dropdown narrows the table to delivered, processing, pending or cancelled orders, next to a date range and export.", image: "/projectsPhoto/admin-dashboard/06-orders-status-filter.jpg" },
+      { seed: 707, device: "browser", title: "Notifications", body: "The bell in the header opens the latest events (new orders waiting to be processed), with a link to the full list.", image: "/projectsPhoto/admin-dashboard/07-notifications.jpg" },
+      { seed: 708, device: "browser", title: "Products", body: "The product inventory with category, price, stock and status (in stock, low stock, out of stock), filters by category and status, and an Add Product action.", image: "/projectsPhoto/admin-dashboard/08-products.jpg" },
+      { seed: 709, device: "browser", title: "Users", body: "User management with avatars, status, role (admin, editor, customer, support), last login and signup date, filters by role and status.", image: "/projectsPhoto/admin-dashboard/09-users.jpg" },
+      { seed: 710, device: "browser", chapter: "Reporting & Operations", title: "Reports · sales overview", body: "Report counts and revenue growth, a monthly sales chart, sales trends, and a table of available reports to view or download.", image: "/projectsPhoto/admin-dashboard/10-reports.jpg" },
+      { seed: 711, device: "browser", title: "Reports · revenue breakdown", body: "Revenue by product category (electronics, clothing, footwear, accessories) as a ranked bar chart.", image: "/projectsPhoto/admin-dashboard/11-reports-revenue-breakdown.jpg" },
+      { seed: 712, device: "browser", title: "Activity logs", body: "Every action in the system (logins, product updates, order status changes, deleted tickets) with the user, a colour-coded action type, the resource, the timestamp and the IP address.", image: "/projectsPhoto/admin-dashboard/12-activity.jpg" },
+      { seed: 713, device: "browser", title: "Support tickets", body: "Open, in-progress and resolved tickets with subject, requester, priority and status, filterable by status and priority.", image: "/projectsPhoto/admin-dashboard/14-support.jpg" },
+      { seed: 714, device: "browser", title: "Integrations", body: "Connected services (Stripe, Google Analytics, Mailchimp, Slack, Zendesk, HubSpot, AWS, Shopify) as cards with status, last sync and an on/off toggle, filtered by payment, analytics, marketing, communication, support, cloud or e-commerce.", image: "/projectsPhoto/admin-dashboard/13-integrations.jpg" },
+      { seed: 715, device: "browser", chapter: "Settings", title: "Profile", body: "Avatar, name, email, role and timezone in a single profile card.", image: "/projectsPhoto/admin-dashboard/15-settings.jpg" },
+      { seed: 716, device: "browser", title: "Notification preferences", body: "Toggles for security alerts, new orders, monthly reports and marketing emails.", image: "/projectsPhoto/admin-dashboard/16-settings-notifications.jpg" },
+      { seed: 717, device: "browser", title: "Security", body: "Two-factor authentication, session timeout, password change and recent login activity by device.", image: "/projectsPhoto/admin-dashboard/17-settings-security.jpg" },
+      { seed: 718, device: "browser", title: "Appearance", body: "Theme options (dark, darker or system) and six accent colours to choose from.", image: "/projectsPhoto/admin-dashboard/18-settings-appearance.jpg" },
     ],
   },
 {
     id: "paintiro",
-    n: "05",
+    n: "06",
     title: "PAINTIRO: Paint Brand Website",
     category: "Web Application",
     problem:
       "An Algerian paint manufacturer with 25 years of experience needed a digital presence that matched the quality of their product: editorial, immersive, and distinctly local.",
     solution:
-      "Built a full brand website with 3D product renders, an animated factory process with a real-time production counter, a city-inspired color palette explorer, a before/after durability comparison, a distributor map across 15 wilayas, and a bilingual EN/FR experience.",
+      "Designed and built a scroll-driven brand experience: real-time 3D paint buckets that turn as you scroll, a paint-the-wall reveal, an animated factory with a live liter counter, a colour fan deck, a room visualizer, a ten-year weather test, a distributor map of Algeria, and six dedicated solution pages. Fully bilingual EN/FR and responsive down to mobile.",
     stack: ["Next.js", "TypeScript", "Framer Motion", "Three.js", "GSAP", "Tailwind CSS"],
+    highlights: ["Real-time 3D", "Scroll storytelling", "EN · FR", "7 pages"],
     impact:
       "A flagship digital storefront for PAINTIRO, serving painters and distributors across Algeria with product discovery, color palettes and a direct order flow.",
     live: "https://paintiro-xi.vercel.app/en",
@@ -588,10 +787,87 @@ export const PROJECTS: Project[] = [
       { value: "1 000+", label: "Trusted distributors" },
       { value: "15", label: "Wilayas covered" },
     ],
+    features: [
+      {
+        icon: "package",
+        title: "3D product showcase",
+        description:
+          "Six GLB paint-bucket models rendered live with Three.js. They tilt, turn and swap as the visitor scrolls through IROVELLA, PLAFONYA, FIX-ONE, IROCRYL and IROFAÇADE.",
+        tags: ["Three.js", "GLB models", "Scroll-scrubbed"],
+      },
+      {
+        icon: "building",
+        title: "Animated factory",
+        description:
+          "Raw minerals flow through silos, mixing, tinting and the quality lab while a liter counter climbs with the scroll.",
+        tags: ["GSAP", "SVG pipeline", "Live counter"],
+      },
+      {
+        icon: "stamp",
+        title: "Colour fan deck",
+        description:
+          "1,000+ shades grouped by family, each with its code, hex value and a copy button, fanned out like a real swatch deck.",
+        tags: ["1,000+ shades", "Copy code", "Families"],
+      },
+      {
+        icon: "smartphone",
+        title: "Room visualizer",
+        description:
+          "Choose a shade and a finish (matte, satin or gloss), then drag a before/after slider across a living room, dining room or bedroom.",
+        tags: ["Before / after", "3 finishes", "3 rooms"],
+      },
+      {
+        icon: "film",
+        title: "Ten-year weather test",
+        description:
+          "Scroll a façade through a decade of sun, rain, sand and heat. Ordinary paint cracks while IROFAÇADE stays new.",
+        tags: ["Scroll timeline", "Year counter", "Comparison"],
+      },
+      {
+        icon: "car",
+        title: "Distributor map",
+        description:
+          "An interactive map of Algeria with 19 points of sale across 15 wilayas, plus search by wilaya or city.",
+        tags: ["Map", "19 stores", "Search"],
+      },
+    ],
+    architecture: [
+      {
+        label: "Next.js + Three.js",
+        detail:
+          "Next.js pages with live Three.js scenes. The 3D models preload behind a branded \"Color is loading\" screen so the scroll story never stutters.",
+      },
+      {
+        label: "Scroll choreography",
+        detail:
+          "GSAP ScrollTrigger and Lenis smooth scrolling drive pinned sections, horizontal tracks and scrubbed animations across a 50,000px homepage.",
+      },
+      {
+        label: "Bilingual routing",
+        detail:
+          "Localised /en and /fr routes with translated content, product names and solution pages.",
+      },
+      {
+        label: "Responsive by design",
+        detail:
+          "Every section is recomposed for phones rather than shrunk: stacked layouts, touch-friendly visualizer controls and a mobile menu.",
+      },
+    ],
+    capabilities: [
+      "Real-time 3D product renders with scroll-driven motion",
+      "Paint-the-wall reveal and animated production line",
+      "Colour fan deck with 1,000+ copyable shade codes",
+      "Room visualizer with finishes and a before/after slider",
+      "Ten-year durability test on a scroll timeline",
+      "Distributor map with search across 15 wilayas",
+      "Six solution pages with product filters by finish",
+      "English and French, fully responsive",
+    ],
     showcase: [
       {
         seed: 901,
         device: "browser",
+        chapter: "The Homepage",
         title: "Color, crafted to last",
         body: "The hero opens with a floating 3D paint bucket and a single promise: professional paints, primers and fixers made for walls that matter. A loading screen counts in with \"Color is loading...\" before the canvas appears.",
         image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201703.png",
@@ -646,17 +922,159 @@ export const PROJECTS: Project[] = [
         image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202950.png",
       },
       {
+        seed: 910,
+        device: "browser",
+        title: "The journal",
+        body: "A horizontal rail of articles (tips and guides, inspiration, projects, products), each fronted by a product shot, to keep painters coming back after their first visit.",
+        image: "/projectsPhoto/paintiro/home-articles.jpg",
+      },
+      {
+        seed: 911,
+        device: "browser",
+        title: "Passion. Quality. Trust.",
+        body: "The brand story told in three words. Each word takes the whole screen, with oversized outlined type in the background and a product photo that changes with every chapter.",
+        image: "/projectsPhoto/paintiro/home-brand.jpg",
+      },
+      {
         seed: 909,
         device: "browser",
         title: "Find PAINTIRO near you",
         body: "An interactive SVG map of Algeria lets users tap any wilaya to reveal local distributors, stores and showrooms. 19 points of sale across 15 wilayas: Chlef, Batna, Béjaïa, Biskra, Blida, Tlemcen, Tizi Ouzou, Alger and more.",
         image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202006.png",
       },
+      {
+        seed: 920,
+        device: "browser",
+        chapter: "Solution Pages",
+        title: "Interior",
+        body: "Each solution gets its own page. It opens on a full-bleed photo washed in PAINTIRO red, a giant serif title and the number of matching products, with tabs to jump between all six solutions.",
+        image: "/projectsPhoto/paintiro/solution-interior.jpg",
+      },
+      {
+        seed: 921,
+        device: "browser",
+        title: "Products, filtered by finish",
+        body: "Below the hero, products scroll one at a time in front of their name set in huge outlined type. Finish filters (satin, matt, velvet) and a list or grid toggle narrow the range.",
+        image: "/projectsPhoto/paintiro/solution-interior-products.jpg",
+      },
+      {
+        seed: 922,
+        device: "browser",
+        title: "Exterior",
+        body: "Façade protection against sun, rain and wind, with three products built for Algerian weather.",
+        image: "/projectsPhoto/paintiro/solution-exterior.jpg",
+      },
+      {
+        seed: 923,
+        device: "browser",
+        title: "IROFAÇADE up close",
+        body: "The exterior range in the same product stage: weather-resistant, long-lasting colour, quick drying.",
+        image: "/projectsPhoto/paintiro/solution-exterior-products.jpg",
+      },
+      {
+        seed: 924,
+        device: "browser",
+        title: "Ceilings",
+        body: "A deep matt white that goes on easily, never drips and dries into one seamless film.",
+        image: "/projectsPhoto/paintiro/solution-ceilings.jpg",
+      },
+      {
+        seed: 925,
+        device: "browser",
+        title: "Renovation",
+        body: "Bare brick and tired plaster: the system that gives old walls a second life.",
+        image: "/projectsPhoto/paintiro/solution-renovation.jpg",
+      },
+      {
+        seed: 926,
+        device: "browser",
+        title: "Preparation",
+        body: "Fixers and primers, the step most people skip, presented with the same care as the finishes.",
+        image: "/projectsPhoto/paintiro/solution-preparation.jpg",
+      },
+      {
+        seed: 927,
+        device: "browser",
+        title: "FIX-ONE",
+        body: "The water-based fixer gets the full stage too, with a pink-tinted background and filters for matt and transparent finishes.",
+        image: "/projectsPhoto/paintiro/solution-preparation-products.jpg",
+      },
+      {
+        seed: 928,
+        device: "browser",
+        title: "Professionals",
+        body: "Six products for painters and contractors working at scale, with a direct route to a distributor.",
+        image: "/projectsPhoto/paintiro/solution-professionals.jpg",
+      },
+      {
+        seed: 930,
+        device: "mobile",
+        chapter: "On Mobile",
+        title: "The hero, recomposed",
+        body: "On a phone, the 3D bucket moves under the headline and keeps turning as you scroll.",
+        image: "/projectsPhoto/paintiro/mobile-hero.jpg",
+      },
+      {
+        seed: 931,
+        device: "mobile",
+        title: "One product per screen",
+        body: "The product sequence becomes a full-screen stage: name, type, a short pitch and a variant picker within thumb reach.",
+        image: "/projectsPhoto/paintiro/mobile-product.jpg",
+      },
+      {
+        seed: 932,
+        device: "mobile",
+        title: "The factory, vertical",
+        body: "Silos, pipes and the liter counter are redrawn for a narrow screen, with each production step as its own card.",
+        image: "/projectsPhoto/paintiro/mobile-factory.jpg",
+      },
+      {
+        seed: 933,
+        device: "mobile",
+        title: "Solutions as cards",
+        body: "The horizontal solutions track becomes swipeable cards, each with its recommended product and a clear call to action.",
+        image: "/projectsPhoto/paintiro/mobile-solutions.jpg",
+      },
+      {
+        seed: 934,
+        device: "mobile",
+        title: "The fan deck in your hand",
+        body: "Shade families scroll as chips, and the swatch fan opens right under your thumb.",
+        image: "/projectsPhoto/paintiro/mobile-colors.jpg",
+      },
+      {
+        seed: 935,
+        device: "mobile",
+        title: "Visualizer, touch-first",
+        body: "Drag the before/after slider with a finger, then pick a colour and finish from a compact dark panel.",
+        image: "/projectsPhoto/paintiro/mobile-visualizer.jpg",
+      },
+      {
+        seed: 936,
+        device: "mobile",
+        title: "Ten years on a phone",
+        body: "The weather test stacks the controls above the façade, so the year counter and the comparison fit on one screen.",
+        image: "/projectsPhoto/paintiro/mobile-ten-year-test.jpg",
+      },
+      {
+        seed: 937,
+        device: "mobile",
+        title: "Find a store",
+        body: "On mobile the map becomes a searchable list of wilayas with a store count for each.",
+        image: "/projectsPhoto/paintiro/mobile-contact.jpg",
+      },
+      {
+        seed: 938,
+        device: "mobile",
+        title: "Solution pages on mobile",
+        body: "The red hero, the giant title and the product count all survive the move to a phone screen.",
+        image: "/projectsPhoto/paintiro/mobile-solution-interior.jpg",
+      },
     ],
   },
 {
     id: "driver-app",
-    n: "06",
+    n: "07",
     title: "Driver App: Road Companion",
     category: "Mobile Application",
     problem:
@@ -799,7 +1217,7 @@ export const PROJECTS: Project[] = [
   },
 {
     id: "devfest",
-    n: "07",
+    n: "08",
     title: "DevFest Medea 23: Event Website",
     category: "Web Application",
     problem:
@@ -853,7 +1271,7 @@ export const PROJECTS: Project[] = [
   },
 {
     id: "trips",
-    n: "08",
+    n: "09",
     title: "TRIPS FI BLADI: Travel Platform",
     category: "Web Application",
     problem:
@@ -921,7 +1339,7 @@ export const PROJECTS: Project[] = [
   },
 {
     id: "athar",
-    n: "09",
+    n: "10",
     title: "ATHAR: Tourism & Volunteering Platform",
     category: "Web Application",
     problem:

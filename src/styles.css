@@ -218,6 +218,18 @@
   }
 }
 
+/* Hero entrance: pure CSS so it plays before hydration (no blank hero on load) */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none; }
+}
+
 /* Infinite marquee */
 @keyframes marquee-left {
   from { transform: translateX(0); }

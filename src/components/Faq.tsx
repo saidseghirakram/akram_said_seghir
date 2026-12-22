@@ -16,7 +16,7 @@ const ITEMS = [
   },
   {
     q: "Are you available for freelance work?",
-    a: "Yes! I'm available for freelance projects and exciting opportunities. I've been freelancing since 2021, building web and mobile apps for clients worldwide. Feel free to reach out.",
+    a: "Yes! I'm available for freelance projects and exciting opportunities. I've been freelancing since 2022, building web and mobile apps for clients worldwide. Feel free to reach out.",
   },
 ];
 

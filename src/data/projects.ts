@@ -759,8 +759,123 @@ export const PROJECTS: Project[] = [
     ],
   },
 {
-    id: "paintiro",
+    id: "ig-automation",
     n: "06",
+    title: "IG Automation: Instagram Growth Platform",
+    category: "SaaS",
+    problem:
+      "Growing an Instagram account as a solo creator means answering every comment by hand, paying for tools like ManyChat to send DMs, and spending hours editing each reel. Inconsistency kills reach.",
+    solution:
+      "Built my own Instagram automation platform on the official Meta Graph API: comment-to-DM flows with a follow gate, keyword rules, a conversations inbox and live analytics. A Video Editor queue sends raw footage and a Darija script to a local runner that drives a Claude Code editing pipeline, then brings the finished reel back for review and approval.",
+    stack: ["Next.js", "TypeScript", "Meta Graph API", "Drizzle ORM", "Neon Postgres", "Upstash Redis & QStash", "Claude Code", "Remotion"],
+    highlights: ["Replaces ManyChat", "Webhook-driven", "AI video pipeline"],
+    impact:
+      "Runs @akram4dev in production: new reels launch with an Auto DM rule, about 45% of commenters who are asked to follow do so, and the editing pipeline has produced 30+ motion-graphics reels.",
+    gradient: "linear-gradient(135deg,#000000 0%,#1a2e05 55%,#D6F439 100%)",
+    cover: { device: "browser", seed: 18 },
+    coverImage: "/projectsPhoto/ig-automation/01-overview.webp",
+    meta: {
+      role: "Product · Full-stack Development · Automation",
+      year: "2026",
+      client: "Personal Product (@akram4dev)",
+      platform: "Web + local runner",
+    },
+    stats: [
+      { value: "45%", label: "Follow-confirm rate" },
+      { value: "25", label: "Posts & reels synced" },
+      { value: "30+", label: "Reels edited by the pipeline" },
+    ],
+    features: [
+      {
+        icon: "bot",
+        title: "Auto DM on comment",
+        description:
+          "Pick any post or reel, set a keyword, and everyone who comments it gets a public reply and a private DM with the promised resource.",
+        tags: ["Keyword trigger", "Public reply", "DM payload"],
+      },
+      {
+        icon: "bell",
+        title: "Follow gate",
+        description:
+          "Before sending the payload the bot asks the commenter to follow and reply DONE, turning every giveaway into new followers.",
+        tags: ["Follow check", "Two-step DM"],
+      },
+      {
+        icon: "route",
+        title: "Rules engine",
+        description:
+          "Comment triggers and their DM responses in one table, with on/off toggles, per-post scope and 7-day match and payload counts.",
+        tags: ["Any comment / keyword", "Per post", "7d stats"],
+      },
+      {
+        icon: "package",
+        title: "Analytics overview",
+        description:
+          "Comments matched, DMs sent, payloads delivered and follow-confirm rate with trends against the previous 7 days, a 24-hour activity chart and a live event log.",
+        tags: ["KPIs", "Activity chart", "Event log"],
+      },
+      {
+        icon: "film",
+        title: "AI Video Editor",
+        description:
+          "Paste a raw video link and a Darija script. A runner on my PC claims the job, runs a Claude Code session with my editing rules, streams every log line back, and submits the reel for review.",
+        tags: ["Job queue", "Claude Code", "Review & approve"],
+      },
+      {
+        icon: "languages",
+        title: "Style Skill",
+        description:
+          "The brand, motion and typography rules the editor reads before every run, versioned in the platform so every reel keeps the same look.",
+        tags: ["Versioned", "CLAUDE.md"],
+      },
+    ],
+    architecture: [
+      {
+        label: "Official Meta Graph API",
+        detail:
+          "Instagram OAuth login, long-lived tokens refreshed by a daily cron, and signed webhooks for comments and messages. No scraping and no unofficial APIs.",
+      },
+      {
+        label: "Queue-backed webhooks",
+        detail:
+          "Webhook events are verified, de-duplicated with Redis idempotency keys and processed through QStash, so a burst of comments never drops a DM.",
+      },
+      {
+        label: "Typed data layer",
+        detail:
+          "Postgres on Neon with Drizzle ORM for posts, rules, conversations, events, daily stat rollups and editor jobs.",
+      },
+      {
+        label: "Local runner bridge",
+        detail:
+          "A Node runner polls the platform with a token, claims edit jobs and runs the Remotion and Python video pipeline locally, then uploads the result. Heavy rendering stays on my machine while the dashboard stays on Vercel.",
+      },
+    ],
+    capabilities: [
+      "Comment-to-DM automation on any post or reel",
+      "Follow gate before sending a payload",
+      "Keyword and any-comment triggers",
+      "Live preview of what the commenter sees",
+      "Conversations inbox",
+      "Daily stats rollup and token refresh crons",
+      "Remote video-editing job queue with review",
+      "Versioned editing style rules",
+    ],
+    showcase: [
+      { seed: 1101, device: "browser", chapter: "Analytics", title: "Overview", body: "Comments matched, DMs sent, payloads delivered and follow-confirm rate, each with a sparkline and change against the previous week, plus a 24-hour activity chart, the top rules and a live log of every event. Follower handles are blurred.", image: "/projectsPhoto/ig-automation/01-overview.webp" },
+      { seed: 1102, device: "browser", chapter: "Automation", title: "Auto DM: pick a post", body: "The account reels and posts pulled from the Graph API with likes and comments. Hover any of them to set up an Auto DM flow.", image: "/projectsPhoto/ig-automation/02-auto-dm.webp" },
+      { seed: 1103, device: "browser", title: "Posts & Reels", body: "All 25 posts and reels synced from Instagram. A lime badge marks the ones that already have an automation attached, with a separate tab for trial reels.", image: "/projectsPhoto/ig-automation/03-posts.webp" },
+      { seed: 1104, device: "browser", title: "Post detail & comments", body: "The reel with its caption next to its live comment thread. Reply, hide or delete any comment, or post a new one as the owner, without opening Instagram. Commenter handles are blurred.", image: "/projectsPhoto/ig-automation/04-post-comments.webp" },
+      { seed: 1105, device: "browser", title: "Rules", body: "All comment triggers in one table: an on/off toggle, the trigger type (any comment or a keyword), the post it applies to, the follow gate, and 7-day matches and payloads.", image: "/projectsPhoto/ig-automation/05-rules.webp" },
+      { seed: 1106, device: "browser", title: "Conversations", body: "Every follow-gate thread grouped by state. Here, 130 people are waiting to confirm the follow before they receive their resource. Handles are blurred.", image: "/projectsPhoto/ig-automation/06-conversations.webp" },
+      { seed: 1107, device: "browser", chapter: "AI Video Editor", title: "Edit jobs", body: "Paste a video and a script, then review and publish. Every edit job sent to the runner on my PC is listed with its status.", image: "/projectsPhoto/ig-automation/07-video-editor.webp" },
+      { seed: 1108, device: "browser", title: "Style Skill", body: "The CLAUDE.md brand and motion rules plus style memory the editor reads before every job. Saving creates a new version and never overwrites history.", image: "/projectsPhoto/ig-automation/08-style-skill.webp" },
+      { seed: 1109, device: "browser", chapter: "Settings", title: "Settings", body: "The connected Instagram account, the Gemini model config (the key lives in an environment variable and is never stored in the database), and the default follow-gate message and confirm keywords.", image: "/projectsPhoto/ig-automation/09-settings.webp" },
+    ],
+  },
+{
+    id: "paintiro",
+    n: "07",
     title: "PAINTIRO: Paint Brand Website",
     category: "Web Application",
     problem:
@@ -768,13 +883,13 @@ export const PROJECTS: Project[] = [
     solution:
       "Designed and built a scroll-driven brand experience: real-time 3D paint buckets that turn as you scroll, a paint-the-wall reveal, an animated factory with a live liter counter, a colour fan deck, a room visualizer, a ten-year weather test, a distributor map of Algeria, and six dedicated solution pages. Fully bilingual EN/FR and responsive down to mobile.",
     stack: ["Next.js", "TypeScript", "Framer Motion", "Three.js", "GSAP", "Tailwind CSS"],
-    highlights: ["Real-time 3D", "Scroll storytelling", "EN · FR", "7 pages"],
+    highlights: ["In development", "Real-time 3D", "Scroll storytelling", "EN · FR"],
     impact:
       "A flagship digital storefront for PAINTIRO, serving painters and distributors across Algeria with product discovery, color palettes and a direct order flow.",
     live: "https://paintiro-xi.vercel.app/en",
     gradient: "linear-gradient(135deg,#c0392b 0%,#e74c3c 40%,#f5f0eb 100%)",
     cover: { device: "browser", seed: 17 },
-    coverImage: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201703.png",
+    coverImage: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201703.webp",
     meta: {
       role: "Frontend Developer & Designer",
       year: "2025",
@@ -870,21 +985,21 @@ export const PROJECTS: Project[] = [
         chapter: "The Homepage",
         title: "Color, crafted to last",
         body: "The hero opens with a floating 3D paint bucket and a single promise: professional paints, primers and fixers made for walls that matter. A loading screen counts in with \"Color is loading...\" before the canvas appears.",
-        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201703.png",
+        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201703.webp",
       },
       {
         seed: 902,
         device: "browser",
         title: "The product line",
         body: "Five products scroll one by one in a sticky viewport: IROVELLA (satin acrylic, 18 kg), PLAFONYA (ceiling paint, seamless film), FIX-ONE (extreme coverage fixer), IROCRYL (acrylic interior), IROFAÇADE (exterior facade, 20 kg). Each bucket is a 3D render that rotates as the user switches variant from a dropdown.",
-        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202838.png",
+        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202838.webp",
       },
       {
         seed: 903,
         device: "browser",
         title: "Give your walls back their life",
         body: "A bold red section with paint dripping down into the dark transitions the page from product to story. Subtext: \"Cracks, stains, tired plaster: one PAINTIRO system and the wall is new again.\"",
-        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202916.png",
+        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202916.webp",
       },
       {
         seed: 904,
@@ -898,28 +1013,28 @@ export const PROJECTS: Project[] = [
         device: "browser",
         title: "Solutions for every project",
         body: "Six use-case cards scroll horizontally: Interior (smooth washable finishes), Exterior (façade durability), Ceilings (no-drip application), Preparation (fixers and primers), Professional and more. Each card pairs a room photo with a recommended product.",
-        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201833.png",
+        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201833.webp",
       },
       {
         seed: 906,
         device: "browser",
         title: "Colors that inspire",
         body: "An interactive fan deck with 1 000+ shades organized by family: Whites, Beiges, Greys, Blues, Greens, Reds. Each swatch shows its code (PT-304 Pebble, #D6D5D1) and a \"Copy Code\" button. Open the fan, pick a shade, the whole room takes its color.",
-        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201846.png",
+        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201846.webp",
       },
       {
         seed: 907,
         device: "browser",
         title: "See the color in your room",
         body: "A live room visualizer: pick a shade (Harbor PT-404), choose a finish (Matte, Satin, Gloss), drag the before/after slider and see the Living Room, Dining Room or Bedroom transform in real time. Then hit \"Find this color\" to locate it in a store.",
-        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201927.png",
+        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 201927.webp",
       },
       {
         seed: 908,
         device: "browser",
         title: "Scroll ten years of sun, rain and sand",
         body: "An interactive comparison scrolls a house façade through a decade of weather: UV SUN, RAIN, SAND WIND, HEAT. A year counter climbs to 2035. The left side shows cracked ordinary paint; the right shows PAINTIRO IROFAÇADE still pristine.",
-        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202950.png",
+        image: "/projectsPhoto/paintiro/Screenshot 2026-10-31 202950.webp",
       },
       {
         seed: 910,
@@ -1074,7 +1189,7 @@ export const PROJECTS: Project[] = [
   },
 {
     id: "driver-app",
-    n: "07",
+    n: "08",
     title: "Driver App: Road Companion",
     category: "Mobile Application",
     problem:
@@ -1217,7 +1332,7 @@ export const PROJECTS: Project[] = [
   },
 {
     id: "devfest",
-    n: "08",
+    n: "09",
     title: "DevFest Medea 23: Event Website",
     category: "Web Application",
     problem:
@@ -1231,7 +1346,7 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/saidseghirakram/finale_devfest_website",
     gradient: "linear-gradient(135deg,#2563eb 0%,#7c3aed 50%,#e9d8fd 100%)",
     cover: { device: "browser", seed: 15 },
-    coverImage: "/projectsPhoto/devfest/1.png",
+    coverImage: "/projectsPhoto/devfest/1.webp",
     meta: {
       role: "Lead Web Developer",
       year: "2023",
@@ -1244,14 +1359,14 @@ export const PROJECTS: Project[] = [
         device: "browser",
         title: "Countdown to kickoff",
         body: "A festival-scale hero tracks the days, hours and minutes until the event, building energy before the doors even open.",
-        image: "/projectsPhoto/devfest/1.png",
+        image: "/projectsPhoto/devfest/1.webp",
       },
       {
         seed: 602,
         device: "browser",
         title: "Sessions that map the day",
         body: "The full schedule is a clear time-map: stage, speaker, topic and track are all legible at a single glance.",
-        image: "/projectsPhoto/devfest/2.png",
+        image: "/projectsPhoto/devfest/2.webp",
       },
       {
         seed: 603,
@@ -1265,13 +1380,13 @@ export const PROJECTS: Project[] = [
         device: "browser",
         title: "Highlights & the hub",
         body: "Past editions, clear CTAs and a sponsor rail close the loop. Register, follow, share. The festival keeps moving.",
-        image: "/projectsPhoto/devfest/4.png",
+        image: "/projectsPhoto/devfest/4.webp",
       },
     ],
   },
 {
     id: "trips",
-    n: "09",
+    n: "10",
     title: "TRIPS FI BLADI: Travel Platform",
     category: "Web Application",
     problem:
@@ -1284,7 +1399,7 @@ export const PROJECTS: Project[] = [
     live: "https://trips-fi-bladi.vercel.app/",
     gradient: "linear-gradient(135deg,#059669 0%,#7c3aed 100%)",
     cover: { device: "browser", seed: 14 },
-    coverImage: "/projectsPhoto/tripsFiBladi/home%20page1.png",
+    coverImage: "/projectsPhoto/tripsFiBladi/home%20page1.webp",
     meta: {
       role: "Frontend Developer & Designer",
       year: "2024",
@@ -1297,21 +1412,21 @@ export const PROJECTS: Project[] = [
         device: "browser",
         title: "The journey begins",
         body: "A full-bleed hero pairs bold Algerian landscape imagery with a trip search that feels more like an invitation than a form.",
-        image: "/projectsPhoto/tripsFiBladi/Landing%20page.png",
+        image: "/projectsPhoto/tripsFiBladi/Landing%20page.webp",
       },
       {
         seed: 502,
         device: "browser",
         title: "Trips, built by hand",
         body: "Each custom trip is a story: itinerary, pace, host and impact are visible before you commit. Transparency is the design principle.",
-        image: "/projectsPhoto/tripsFiBladi/sur%20mesure%20(1).png",
+        image: "/projectsPhoto/tripsFiBladi/sur%20mesure%20(1).webp",
       },
       {
         seed: 503,
         device: "browser",
         title: "A marketplace for artisans",
         body: "Local makers sell directly on the platform with verified origins and the story behind every piece. Tourism income that stays in the community.",
-        image: "/projectsPhoto/tripsFiBladi/home%20page2.png",
+        image: "/projectsPhoto/tripsFiBladi/home%20page2.webp",
       },
       {
         seed: 504,
@@ -1319,14 +1434,14 @@ export const PROJECTS: Project[] = [
         title: "A library of the country",
         animated: true,
         body: "Guides, essays and maps about Algeria's regions live in a library that both informs and quietly sells the next trip.",
-        image: "/projectsPhoto/tripsFiBladi/Historique%20&%20Culturel.png",
+        image: "/projectsPhoto/tripsFiBladi/Historique%20&%20Culturel.webp",
       },
       {
         seed: 505,
         device: "browser",
         title: "Book with a human touch",
         body: "A contact-first booking system keeps the agency close: ask a question, receive a real answer, then confirm with confidence.",
-        image: "/projectsPhoto/tripsFiBladi/Desktop%20(Who%20are%20we).png",
+        image: "/projectsPhoto/tripsFiBladi/Desktop%20(Who%20are%20we).webp",
       },
       {
         seed: 506,
@@ -1339,7 +1454,7 @@ export const PROJECTS: Project[] = [
   },
 {
     id: "athar",
-    n: "10",
+    n: "11",
     title: "ATHAR: Tourism & Volunteering Platform",
     category: "Web Application",
     problem:
@@ -1348,18 +1463,18 @@ export const PROJECTS: Project[] = [
       "Built a tourism and volunteering platform that pairs discovery of Algeria with meaningful volunteer opportunities: environmental initiatives, community projects, and cultural experiences, plus a touristic assistant and a full booking journey.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Figma"],
     impact:
-      "2nd place at the 2025 Tourism Hackathon. Makes travel in Algeria more accessible, social, affordable, and impactful, one volunteering experience at a time.",
+      "2nd place at the OXYjeunes National Hackathon 2025 (SafarTech track). Makes travel in Algeria more accessible, social, affordable, and impactful, one volunteering experience at a time.",
     live: "https://athar-jade.vercel.app/",
     github: "https://github.com/saidseghirakram/athar",
     gradient: "linear-gradient(135deg,#0f766e 0%,#7c3aed 100%)",
     cover: { device: "mobile", seed: 15 },
-    coverImage: "/projectsPhoto/athar/home-page.png",
+    coverImage: "/projectsPhoto/athar/home-page.webp",
     meta: {
       role: "Product · UX & UI · Frontend Development",
       year: "2025",
-      client: "2025 Tourism Hackathon",
+      client: "OXYjeunes National Hackathon 2025",
       platform: "Web",
-      award: "2nd Place, Travel Tourism Hackathon 2025",
+      award: "2nd Place, OXYjeunes National Hackathon 2025",
     },
     capabilities: [
       "Discover volunteer opportunities",
@@ -1375,35 +1490,35 @@ export const PROJECTS: Project[] = [
         device: "mobile",
         title: "Make a Difference While Exploring Algeria",
         body: "The landing page opens with a bold invitation: join meaningful volunteer programs in Algeria, help communities, protect nature, and discover a country full of beauty and heritage.",
-        image: "/projectsPhoto/athar/home-page.png",
+        image: "/projectsPhoto/athar/home-page.webp",
       },
       {
         seed: 603,
         device: "browser",
         title: "Impactful Plans: Volunteer Opportunities",
         body: "Each program is presented with its activity, location, dates, volunteer count, capacity, objective, and rating. From planting trees in the Aurès Mountains (4.8 stars, 14 of 20 volunteers) to coastal cleanups in Bejaïa and teaching English in the Sahara.",
-        image: "/projectsPhoto/athar/plans&voulenterring.png",
+        image: "/projectsPhoto/athar/plans&voulenterring.webp",
       },
       {
         seed: 604,
         device: "browser",
         title: "Opportunity Details",
         body: "Diving into a single plan lays out everything a traveler needs to commit with confidence. The schedule, the team they'll work with, and the impact left behind.",
-        image: "/projectsPhoto/athar/planDetails.png",
+        image: "/projectsPhoto/athar/planDetails.webp",
       },
       {
         seed: 605,
         device: "browser",
         title: "Volunteer Memories: Discover Algeria",
         body: "A map-led gallery of destinations from past experiences. Yemma Gouraya, Plage Aftis, Skikda, Médéa, Taghit, connecting the volunteering work with real places worth discovering.",
-        image: "/projectsPhoto/athar/Map-page.png",
+        image: "/projectsPhoto/athar/Map-page.webp",
       },
       {
         seed: 606,
         device: "browser",
         title: "Get Your Touristic Assistant",
         body: "An AI-powered travel companion that guides users through their journey. Destinations, logistics, and local tips, ready whenever a volunteer or traveler needs help in real time.",
-        image: "/projectsPhoto/athar/ai-services.png",
+        image: "/projectsPhoto/athar/ai-services.webp",
       },
     ],
   }

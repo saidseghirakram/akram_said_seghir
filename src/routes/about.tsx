@@ -25,7 +25,7 @@ export const Route = createFileRoute("/about")({
 
 const FACTS = [
   { label: "Based in", value: "Médéa, Algeria" },
-  { label: "Freelancing since", value: "2021" },
+  { label: "Freelancing since", value: "2022" },
   { label: "Founded", value: "Techverse · 2023" },
   { label: "Building", value: "Web · Mobile · AI" },
 ];
@@ -59,7 +59,7 @@ const TIMELINE = [
     body: "Built a developer community in Algeria from scratch. Organise workshops, mentor junior engineers and run events that connect tech talent across the region.",
   },
   {
-    date: "2021 · Present",
+    date: "2022 · Present",
     role: "Freelance Software Engineer",
     place: "Remote",
     body: "Shipped full-stack web and mobile products for clients across MENA and Europe. Focused on React, React Native, Node.js and AI integrations — always aiming for real business impact.",

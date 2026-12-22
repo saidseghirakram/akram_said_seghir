@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
-import { ArrowUpRight, Github, Linkedin, Instagram, Youtube, Mail, ArrowUp } from "lucide-react";
+import { Download, Github, Linkedin, Instagram, Mail, ArrowUp } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { CV_URL } from "@/data/site";
 
 const SOCIALS = [
   { icon: Github,    href: "https://github.com/saidseghirakram",          label: "GitHub" },
   { icon: Linkedin,  href: "https://linkedin.com/in/akram-saidseghir/",   label: "LinkedIn" },
   { icon: Instagram, href: "https://instagram.com/akram4dev",             label: "Instagram" },
-  { icon: Youtube,   href: "#",                                           label: "YouTube" },
 ];
 
 const LINKS = [
@@ -76,12 +76,13 @@ export function PageFooter() {
                 Let's Work Together
               </motion.a>
               <motion.a
-                href="mailto:akramsaidseghir26@gmail.com"
+                href={CV_URL}
+                download
                 whileHover={{ scale: 1.03, y: -2 }}
                 transition={{ duration: 0.3 }}
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-7 py-4 font-medium text-white/80 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-white"
               >
-                Start A Project <ArrowUpRight className="h-4 w-4" />
+                Download CV <Download className="h-4 w-4" />
               </motion.a>
             </div>
           </Reveal>
@@ -109,7 +110,7 @@ export function PageFooter() {
               </a>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/35">
                 Software Engineer & Product Builder based in Algeria, Médéa. Building scalable
-                digital products since 2021.
+                digital products since 2022.
               </p>
             </div>
 

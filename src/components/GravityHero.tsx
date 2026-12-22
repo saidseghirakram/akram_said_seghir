@@ -64,21 +64,38 @@ export function GravityHero() {
         Bodies.rectangle(W + thick / 2,     H / 2,              thick, H * 3, { isStatic: true }),
       ]);
 
-      // On mobile show fewer pills so they don't crowd the small screen
+      // On mobile: fewer, smaller pills that sit BEHIND the headline and buttons,
+      // so the hero text and CTAs are never covered on a phone.
       const isMobile = W < 768;
-      const activePills = isMobile ? PILLS.slice(0, 6) : PILLS;
+      const activePills = isMobile ? PILLS.slice(0, 4) : PILLS;
+      const s = isMobile ? 0.72 : 1;
+      if (isMobile) {
+        container.style.zIndex = "1";
+        activePills.forEach((pill, i) => {
+          const el = pillRefs.current[i];
+          if (!el) return;
+          el.style.width = `${pill.w * s}px`;
+          el.style.height = `${pill.h * s}px`;
+          el.style.borderRadius = `${(pill.h * s) / 2}px`;
+          el.style.fontSize = "0.6rem";
+          el.style.padding = "0 12px";
+          el.style.opacity = "0.9";
+        });
+      }
 
       // Pill physics bodies — random x, staggered y so they fall one after another
       const bodies = activePills.map((pill, i) => {
-        const x     = pill.w / 2 + Math.random() * (W - pill.w); // fully random, avoid wall overlap
-        const y     = -(i * 90) - 60;                            // staggered entry times
+        const w     = pill.w * s;
+        const h     = pill.h * s;
+        const x     = w / 2 + Math.random() * (W - w); // fully random, avoid wall overlap
+        const y     = -(i * 90) - 60;                  // staggered entry times
         const angle = (Math.random() - 0.5) * 0.8;
 
-        return Bodies.rectangle(x, y, pill.w, pill.h, {
+        return Bodies.rectangle(x, y, w, h, {
           restitution: 0.3,
           friction:    0.9,
           frictionAir: 0.025,
-          chamfer:     { radius: pill.h / 2 },
+          chamfer:     { radius: h / 2 },
           angle,
           label: `pill-${i}`,
         });

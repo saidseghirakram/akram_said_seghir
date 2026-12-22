@@ -5,7 +5,14 @@ import { addressFor, shotsFor, splitTitle } from "@/data/projectShots";
 
 const THEME_CYCLE: PosterTheme[] = ["ink", "lime", "paper"];
 
-const featured = PROJECTS.filter((p) => !!p.coverImage);
+// Strongest proof first: the production app with real users leads the deck.
+const LEAD_IDS = ["fennec"];
+
+const featured = PROJECTS.filter((p) => !!p.coverImage).sort((a, b) => {
+  const ra = LEAD_IDS.indexOf(a.id);
+  const rb = LEAD_IDS.indexOf(b.id);
+  return (ra === -1 ? Infinity : ra) - (rb === -1 ? Infinity : rb);
+});
 
 const DECK_ITEMS: ProjectItem[] = featured.map((p, i) => {
   const { name, tagline } = splitTitle(p);

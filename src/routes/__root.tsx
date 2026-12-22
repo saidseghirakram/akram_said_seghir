@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
@@ -33,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -73,20 +74,45 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      {       title: "Akram4Dev — Akram Said Seghir, Software Engineer" },
+      {       title: "Akram Said Seghir · Full-Stack Software Engineer" },
       {
         name: "description",
         content:
-          "Akram Said Seghir — Software Engineer, Web, Mobile & AI/ML Developer from Algeria. Founder of Techverse. Building scalable digital products and technology experiences.",
+          "Akram Said Seghir, Full-Stack Software Engineer (React, Next.js, React Native, Node.js). Former Frontend Lead of a travel app with 15K+ downloads. Master's in Software Engineering, ranked 1st. Open to remote and relocation.",
       },
       { name: "author", content: "Akram Said Seghir" },
-      { property: "og:title", content: "Akram4Dev — Software Engineer & Product Builder" },
+      { property: "og:site_name", content: "Akram4Dev" },
+      { property: "og:title", content: "Akram Said Seghir · Full-Stack Software Engineer" },
       {
         property: "og:description",
-        content: "I transform ideas into scalable digital products. Building software, startups, and technology experiences.",
+        content: "React, Next.js, React Native and Node.js. Case studies of web and mobile products I've built. Open to remote and relocation.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://akram-saidseghir.com/" },
+      { property: "og:image", content: "https://akram-saidseghir.com/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Akram Said Seghir, Full-Stack Software Engineer" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://akram-saidseghir.com/og-image.png" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Akram Said Seghir",
+          alternateName: "Akram4Dev",
+          url: "https://akram-saidseghir.com/",
+          image: "https://akram-saidseghir.com/myphoto.jpg",
+          jobTitle: "Full-Stack Software Engineer",
+          knowsAbout: ["React", "TypeScript", "Next.js", "React Native", "Node.js"],
+          alumniOf: { "@type": "CollegeOrUniversity", name: "Université Yahia Fares de Médéa" },
+          address: { "@type": "PostalAddress", addressLocality: "Médéa", addressCountry: "DZ" },
+          sameAs: ["https://www.linkedin.com/in/akram-saidseghir/", "https://github.com/saidseghirakram"],
+        }),
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

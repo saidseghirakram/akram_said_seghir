@@ -1,11 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 
-export function CountUp({ to, duration = 1600 }: { to: number; duration?: number }) {
-  const [v, setV] = useState(0);
+export function CountUp({
+  to,
+  duration = 1600,
+  suffix = "",
+}: {
+  to: number;
+  duration?: number;
+  suffix?: string;
+}) {
+  // Start at the final value so the server HTML (and no-JS visitors) show the real number.
+  const [v, setV] = useState(to);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
   useEffect(() => {
-    if (!ref.current) return;
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Only animate if the number is still below the fold; otherwise keep the final value.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setV(0);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting && !started.current) {
@@ -21,8 +35,13 @@ export function CountUp({ to, duration = 1600 }: { to: number; duration?: number
         }
       });
     }, { threshold: 0.4 });
-    io.observe(ref.current);
+    io.observe(el);
     return () => io.disconnect();
   }, [to, duration]);
-  return <span ref={ref}>{v}</span>;
+  return (
+    <span ref={ref}>
+      {v.toLocaleString("en-US")}
+      {suffix}
+    </span>
+  );
 }

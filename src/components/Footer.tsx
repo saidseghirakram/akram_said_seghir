@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CV_URL, EMAIL, SOCIALS } from "@/data/site";
+import { Availability } from "@/components/Availability";
 import { Btn, inkFrom } from "@/components/Btn";
 import { FlexWord } from "@/components/FlexWord";
 import { Letter } from "@/components/Letter";
@@ -23,7 +24,7 @@ export function Footer() {
         <div>
           <h2 className="type-giant max-w-[9ch]">Write me a letter.</h2>
           <p className="type-mid mt-8 max-w-[30ch]">
-            I'm looking for full-stack roles and good freelance work, remote or somewhere new.
+            I'm looking for full-stack roles and good freelance work.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <button
@@ -39,6 +40,7 @@ export function Footer() {
               Download CV
             </Btn>
           </div>
+          <Availability className="mt-12 text-lg" />
         </div>
         <Letter />
       </div>
@@ -51,6 +53,9 @@ export function Footer() {
             </Link>
             <Link to="/" hash="work" className="link">
               Work
+            </Link>
+            <Link to="/brief" className="link">
+              30-second version
             </Link>
             <Link to="/about" className="link">
               About

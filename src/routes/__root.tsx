@@ -3,6 +3,7 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -129,6 +130,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -136,7 +138,8 @@ function RootComponent() {
       <Header />
       {/* Required: nested routes render here. */}
       <Outlet />
-      <Footer />
+      {/* The one-page brief carries its own contact details. */}
+      {path !== "/brief" && <Footer />}
       <Tag />
     </QueryClientProvider>
   );

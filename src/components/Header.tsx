@@ -80,6 +80,14 @@ export function Header() {
               Contact
             </a>
           </span>
+          <Link
+            to="/brief"
+            viewTransition={{ types: ["fold"] }}
+            aria-label="Read my profile in 30 seconds"
+            className="grid h-8 place-items-center bg-ink px-3 text-paper transition-[padding] duration-500 ease-out-expo hover:px-5"
+          >
+            30 sec
+          </Link>
           <Flip />
           <button
             ref={toggle}
